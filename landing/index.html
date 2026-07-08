@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accruo</title>
+<meta name="description" content="Accruo — your holdings belong to you, not your broker.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #111111;
+    --muted: #666666;
+    --border: #e5e5e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0a0a;
+      --fg: #f2f2f2;
+      --muted: #999999;
+      --border: #2a2a2a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    text-align: center;
+    padding: 24px;
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  p.tagline {
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    color: var(--muted);
+    margin: 0 0 32px;
+    max-width: 32em;
+  }
+  .status {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 16px;
+    margin-bottom: 40px;
+  }
+  a.repo {
+    font-size: 0.95rem;
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+  }
+  a.repo:hover {
+    border-bottom-color: var(--fg);
+  }
+  footer {
+    position: fixed;
+    bottom: 24px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <h1>Accruo</h1>
+  <p class="tagline">Your holdings belong to you, not your broker.</p>
+  <div class="status">Coming soon</div>
+  <a class="repo" href="https://github.com/accruo/accruo">github.com/accruo/accruo</a>
+  <footer>accruo.dev</footer>
+</body>
+</html>

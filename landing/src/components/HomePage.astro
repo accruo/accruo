@@ -1,7 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import { strings, type Locale } from '../i18n/strings';
+import overviewShot from '../assets/screenshots/overview.png';
+import portfoliosShot from '../assets/screenshots/portfolios.png';
 
 interface Props {
   lang: Locale;
@@ -10,12 +13,20 @@ interface Props {
 const { lang } = Astro.props;
 const t = strings[lang];
 const year = new Date().getFullYear();
+const home = lang === 'zh' ? '/zh/' : '/';
 ---
 
 <Layout lang={lang} title={t.title} description={t.description}>
   <div class="wrap">
     <div class="topbar">
-      <a class="lang-switch" href={t.langSwitch.href}>{t.langSwitch.label}</a>
+      <a class="brand" href={home}>
+        <img src="/favicon.svg" alt="" width="22" height="22" />
+        <span>Accruo</span>
+      </a>
+      <div class="topbar-right">
+        <a class="signin" href="https://app.accruo.dev/login">{t.nav.signIn}</a>
+        <a class="lang-switch" href={t.langSwitch.href}>{t.langSwitch.label}</a>
+      </div>
     </div>
 
     <div class="hero">
@@ -28,7 +39,16 @@ const year = new Date().getFullYear();
         </div>
       </div>
       <div class="panel">
-        <img src="/screenshots/overview.png" alt="Accruo Overview: total value, portfolio performance chart" loading="eager" width="1152" height="511" />
+        <Image
+          src={overviewShot}
+          alt="Accruo Overview: total value, portfolio performance chart"
+          width={1152}
+          densities={[1, 2]}
+          format="webp"
+          quality={85}
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
     </div>
 
@@ -43,14 +63,36 @@ const year = new Date().getFullYear();
     </div>
 
     <figure class="pt-shot-wrap">
-      <img class="pt-shot" src="/screenshots/portfolios.png" alt="Accruo Portfolios: WACC/FIFO cost basis, per-asset gain/loss" loading="lazy" width="1150" height="265" />
+      <div class="pt-shot-scroll">
+        <Image
+          class="pt-shot"
+          src={portfoliosShot}
+          alt="Accruo Portfolios: WACC/FIFO cost basis, per-asset gain/loss"
+          width={1150}
+          densities={[1, 2]}
+          format="webp"
+          quality={85}
+          loading="lazy"
+        />
+      </div>
       <figcaption>{t.pointsShotCaption}</figcaption>
     </figure>
 
     <div class="namenote">
-      <div class="n">{t.nameNote.caption}</div>
-      <h3>{t.nameNote.title}</h3>
-      <p>{t.nameNote.body}</p>
+      <div>
+        <div class="n">{t.nameNote.caption}</div>
+        <h3>{t.nameNote.title}</h3>
+        <p>{t.nameNote.body}</p>
+      </div>
+      <aside class="name-entry">
+        <div class="ne-word">{t.nameNote.entryWord}</div>
+        <div class="ne-meta">{t.nameNote.entryMeta}</div>
+        <dl>
+          {t.nameNote.entryLines.map(([k, v]) => (
+            <div class="ne-row"><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </aside>
     </div>
 
     <div class="waitlist" id="waitlist">

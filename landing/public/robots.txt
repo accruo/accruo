@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://accruo.dev/sitemap-index.xml

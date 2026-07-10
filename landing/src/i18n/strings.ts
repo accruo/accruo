@@ -5,6 +5,7 @@ export const strings = {
     title: 'Accruo — Your holdings belong to you, not your broker.',
     description: "Accruo is a self-hostable portfolio tracker for crypto and stocks. Self-host it, or request an invite to the hosted beta.",
     langSwitch: { label: '中文', href: '/zh' },
+    nav: { signIn: 'Sign in' },
     hero: {
       title: 'Your holdings belong to you, not your broker.',
       tag: 'Track crypto and stocks in one ledger — self-hosted, open source, or invite-only beta.',
@@ -33,6 +34,13 @@ export const strings = {
       caption: 'THE NAME',
       title: 'Accruo — Latin first person: “I accrue.”',
       body: '“Accrue” — from the Latin accrescere, to grow toward — is the accountant’s word for value that builds over time. That’s what a long-term portfolio does: it compounds, it doesn’t churn. Conjugated to the first person, the subject becomes you: your value accrues, your data accrues on your own machine, and nobody else keeps your ledger.',
+      entryWord: 'accruō',
+      entryMeta: 'v. — first person singular, present',
+      entryLines: [
+        ['time', 'value compounds; it isn’t churned'],
+        ['data', 'grows on your own machine'],
+        ['ledger', 'kept by you, answering to no one'],
+      ],
     },
     waitlist: {
       heading: 'Want the hosted beta?',
@@ -55,6 +63,7 @@ export const strings = {
     title: 'Accruo — 你的持仓数据，只属于你，不属于券商。',
     description: 'Accruo 是一个可自部署的加密货币与股票投资组合追踪工具。自己部署，或申请加入托管版内测。',
     langSwitch: { label: 'EN', href: '/' },
+    nav: { signIn: '登录' },
     hero: {
       title: '你的持仓数据，只属于你，不属于券商。',
       tag: '一个账本同时管理加密货币和股票——可自部署、开源，也可申请邀请制内测。',
@@ -83,6 +92,13 @@ export const strings = {
       caption: '关于名字',
       title: 'Accruo —— 拉丁语第一人称：「我累积」。',
       body: '「Accrue」源自拉丁语 accrescere（向着生长），是会计里「应计、累积」的意思——长期投资的本质正是如此：靠时间复利，而不是频繁交易。把它变成第一人称，主语就是你自己：价值由你累积，数据在你自己的机器上增长，账本不属于任何平台。',
+      entryWord: 'accruō',
+      entryMeta: '动词 —— 第一人称单数，现在时',
+      entryLines: [
+        ['时间', '价值靠复利累积，而非频繁买卖'],
+        ['数据', '在你自己的机器上增长'],
+        ['账本', '由你保管，不对任何平台负责'],
+      ],
     },
     waitlist: {
       heading: '想用托管版？',

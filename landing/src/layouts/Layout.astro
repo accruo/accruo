@@ -1,4 +1,12 @@
 ---
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/instrument-sans/700.css';
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
 import type { Locale } from '../i18n/strings';
 
 interface Props {
@@ -8,6 +16,13 @@ interface Props {
 }
 
 const { lang, title, description } = Astro.props;
+
+const site = Astro.site ?? new URL('https://accruo.dev');
+const canonical = new URL(Astro.url.pathname, site);
+const enUrl = new URL('/', site);
+const zhUrl = new URL('/zh/', site);
+const ogImage = new URL(lang === 'zh' ? '/og-zh.png' : '/og-en.png', site);
+const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
 ---
 
 <!doctype html>
@@ -18,12 +33,28 @@ const { lang, title, description } = Astro.props;
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap"
-    rel="stylesheet"
-  />
+
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="zh" href={zhUrl} />
+  <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Accruo" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={ogLocale} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  {import.meta.env.PROD && <script defer src="/_vercel/insights/script.js"></script>}
 </head>
 <body>
   <slot />
@@ -39,7 +70,12 @@ const { lang, title, description } = Astro.props;
     font-family:'Hanken Grotesk',-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   }
   .wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,48px)}
-  .topbar{display:flex;justify-content:flex-end;padding-bottom:clamp(20px,4vw,32px)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:clamp(20px,4vw,32px)}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Instrument Sans',sans-serif;font-size:16.5px;font-weight:600;letter-spacing:-0.005em}
+  .brand img{display:block;width:22px;height:22px;border-radius:5px}
+  .topbar-right{display:flex;align-items:center;gap:10px}
+  .signin{font-family:'Instrument Sans',sans-serif;font-size:13.5px;font-weight:600;color:#c8a96e;border:1px solid #3a3628;border-radius:6px;padding:6px 14px}
+  .signin:hover{border-color:#c8a96e}
   .lang-switch{font-family:'Instrument Sans',sans-serif;font-size:13.5px;font-weight:600;color:#9c9689;border:1px solid #2a2620;border-radius:6px;padding:6px 14px}
   .lang-switch:hover{color:#f0ece4;border-color:#3a3628}
 
@@ -61,14 +97,22 @@ const { lang, title, description } = Astro.props;
   .pt .n{font-family:'IBM Plex Mono',monospace;color:#c8a96e;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
   .pt h3{margin:0 0 8px;font-family:'Instrument Sans',sans-serif;font-size:clamp(17px,1.6vw,20px);font-weight:600}
   .pt p{margin:0;font-size:14.5px;color:#9c9689;line-height:1.6}
-  .pt-shot-wrap{margin:20px 0 0;max-width:1180px}
-  .pt-shot{display:block;width:100%;height:auto;border:1px solid #2a2620;border-radius:8px}
+  .pt-shot-wrap{margin:28px 0 0;max-width:1180px}
+  .pt-shot-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #2a2620;border-radius:8px}
+  .pt-shot{display:block;width:100%;height:auto}
   .pt-shot-wrap figcaption{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7a745f;margin-top:10px}
 
-  .namenote{margin-top:clamp(48px,7vw,80px);border-top:1px solid #2a2620;padding-top:28px;max-width:1180px}
+  .namenote{margin-top:clamp(48px,7vw,80px);border-top:1px solid #2a2620;padding-top:28px;max-width:1180px;display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
   .namenote .n{font-family:'IBM Plex Mono',monospace;color:#c8a96e;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
   .namenote h3{margin:0 0 8px;font-family:'Instrument Sans',sans-serif;font-size:clamp(17px,1.6vw,20px);font-weight:600}
   .namenote p{margin:0;font-size:14.5px;color:#9c9689;line-height:1.6;max-width:72ch}
+  .name-entry{background:#1a1810;border:1px solid #2a2620;border-radius:10px;padding:22px 24px;font-family:'IBM Plex Mono',monospace;margin-top:24px}
+  .name-entry dl{margin:0}
+  .ne-word{font-size:26px;font-weight:600;letter-spacing:.02em}
+  .ne-meta{font-size:12px;color:#7a745f;margin:6px 0 16px}
+  .ne-row{display:grid;grid-template-columns:64px 1fr;gap:12px;font-size:12.5px;line-height:1.55;padding:7px 0;border-top:1px solid #24211a}
+  .ne-row dt{color:#c8a96e;margin:0}
+  .ne-row dd{color:#9c9689;margin:0}
 
   .waitlist{margin-top:clamp(56px,8vw,96px);border-top:1px solid #2a2620;padding-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
   .waitlist h2{font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:clamp(22px,2.6vw,30px);margin:0 0 12px}
@@ -94,6 +138,9 @@ const { lang, title, description } = Astro.props;
     .points{grid-template-columns:1fr}
     .pt{padding:24px 0 6px}
     .pt:not(:first-child){padding-left:0;border-left:none;border-top:1px solid #2a2620}
+    .pt-shot{min-width:820px}
+    .namenote{grid-template-columns:1fr}
+    .name-entry{margin-top:4px}
     .waitlist{grid-template-columns:1fr}
   }
 </style>

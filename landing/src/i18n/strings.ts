@@ -29,7 +29,7 @@ export const strings = {
         body: "Track BNB next to AAPL. No more reconciling three apps to know what you're actually worth.",
       },
     ],
-    pointsShotCaption: '↳ Portfolios — WACC/FIFO cost basis, computed per asset',
+    pointsShotCaption: '↳ Holdings — WACC/FIFO cost basis, computed per asset',
     nameNote: {
       caption: 'THE NAME',
       title: 'Accruo — Latin first person: “I accrue.”',
@@ -87,7 +87,7 @@ export const strings = {
         body: 'BNB 和 AAPL 放在同一张表里，不用再打开三个 App 才能搞清楚自己到底值多少钱。',
       },
     ],
-    pointsShotCaption: '↳ Portfolios 视图 —— 按资产计算的 WACC/FIFO 成本核算',
+    pointsShotCaption: '↳ Holdings 视图 —— 按资产计算的 WACC/FIFO 成本核算',
     nameNote: {
       caption: '关于名字',
       title: 'Accruo —— 拉丁语第一人称：「我累积」。',

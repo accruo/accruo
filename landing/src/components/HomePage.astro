@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WaitlistForm from './WaitlistForm.astro';
+import { strings, type Locale } from '../i18n/strings';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = strings[lang];
+const year = new Date().getFullYear();
+---
+
+<Layout lang={lang} title={t.title} description={t.description}>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="lang-switch" href={t.langSwitch.href}>{t.langSwitch.label}</a>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h1>{t.hero.title}</h1>
+        <p class="tag">{t.hero.tag}</p>
+        <div class="ctas">
+          <a class="cta-a" href="https://github.com/accruo/accruo">{t.hero.ctaPrimary}</a>
+          <a class="cta-b" href="#waitlist">{t.hero.ctaSecondary}</a>
+        </div>
+      </div>
+      <div class="panel">
+        <img src="/screenshots/overview.png" alt="Accruo Overview: total value, portfolio performance chart" loading="eager" width="1152" height="524" />
+      </div>
+    </div>
+
+    <div class="points">
+      {t.points.map((p) => (
+        <div class="pt">
+          <div class="n">{p.caption}</div>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <figure class="pt-shot-wrap">
+      <img class="pt-shot" src="/screenshots/portfolios.png" alt="Accruo Portfolios: WACC/FIFO cost basis, per-asset gain/loss" loading="lazy" width="1152" height="257" />
+      <figcaption>{t.pointsShotCaption}</figcaption>
+    </figure>
+
+    <div class="waitlist" id="waitlist">
+      <div>
+        <h2>{t.waitlist.heading}</h2>
+        <p class="sub">{t.waitlist.sub}</p>
+      </div>
+      <WaitlistForm lang={lang} t={t.waitlist} />
+    </div>
+  </div>
+
+  <footer>
+    <span>accruo.dev</span>
+    <span>·</span>
+    <a href="https://app.accruo.dev/privacy">{t.footer.privacy}</a>
+    <span>·</span>
+    <a href="https://app.accruo.dev/terms">{t.footer.terms}</a>
+    <span>·</span>
+    <a href="https://github.com/accruo/accruo">{t.footer.github}</a>
+    <span>·</span>
+    <a href="mailto:support@accruo.dev">support@accruo.dev</a>
+    <span style="margin-left:auto">© {year}</span>
+  </footer>
+</Layout>

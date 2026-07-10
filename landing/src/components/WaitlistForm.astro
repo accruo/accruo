@@ -1,0 +1,68 @@
+---
+import type { Locale, strings } from '../i18n/strings';
+
+interface Props {
+  lang: Locale;
+  t: (typeof strings)[Locale]['waitlist'];
+}
+
+const { t } = Astro.props;
+const API_BASE = import.meta.env.DEV ? 'http://localhost:8400' : 'https://app.accruo.dev';
+---
+
+<form id="waitlist-form" data-api-base={API_BASE} novalidate>
+  <input type="email" name="email" placeholder={t.emailPlaceholder} required />
+  <textarea name="message" placeholder={t.messagePlaceholder} maxlength="2000"></textarea>
+  <!-- Honeypot — real visitors never see or fill this field. -->
+  <div class="honeypot" aria-hidden="true">
+    <label for="website">Website</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="submit-row">
+    <button type="submit" class="cta-a">{t.submit}</button>
+    <span class="form-msg" id="waitlist-msg"></span>
+  </div>
+</form>
+
+<script define:vars={{ t }}>
+  const form = document.getElementById('waitlist-form');
+  const msgEl = document.getElementById('waitlist-msg');
+  const button = form.querySelector('button[type="submit"]');
+  const apiBase = form.dataset.apiBase;
+
+  function setMsg(text, kind) {
+    msgEl.textContent = text;
+    msgEl.className = 'form-msg' + (kind ? ' ' + kind : '');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const website = String(data.get('website') || '');
+
+    if (!email || !email.includes('@')) {
+      setMsg(t.invalidEmail, 'err');
+      return;
+    }
+
+    button.disabled = true;
+    setMsg(t.submitting, '');
+
+    try {
+      const resp = await fetch(apiBase + '/api/v1/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, message: message || null, website: website || null }),
+      });
+      if (!resp.ok) throw new Error('request failed');
+      form.reset();
+      setMsg(t.success, 'ok');
+    } catch (err) {
+      setMsg(t.error, 'err');
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

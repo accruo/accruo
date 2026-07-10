@@ -65,6 +65,11 @@ const { lang, title, description } = Astro.props;
   .pt-shot{display:block;width:100%;height:auto;border:1px solid #2a2620;border-radius:8px}
   .pt-shot-wrap figcaption{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7a745f;margin-top:10px}
 
+  .namenote{margin-top:clamp(48px,7vw,80px);border-top:1px solid #2a2620;padding-top:28px;max-width:1180px}
+  .namenote .n{font-family:'IBM Plex Mono',monospace;color:#c8a96e;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+  .namenote h3{margin:0 0 8px;font-family:'Instrument Sans',sans-serif;font-size:clamp(17px,1.6vw,20px);font-weight:600}
+  .namenote p{margin:0;font-size:14.5px;color:#9c9689;line-height:1.6;max-width:72ch}
+
   .waitlist{margin-top:clamp(56px,8vw,96px);border-top:1px solid #2a2620;padding-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
   .waitlist h2{font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:clamp(22px,2.6vw,30px);margin:0 0 12px}
   .waitlist .sub{font-size:14.5px;color:#9c9689;line-height:1.6;max-width:38ch;margin:0}

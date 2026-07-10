@@ -29,6 +29,11 @@ export const strings = {
       },
     ],
     pointsShotCaption: '↳ Portfolios — WACC/FIFO cost basis, computed per asset',
+    nameNote: {
+      caption: 'THE NAME',
+      title: 'Accruo — Latin first person: “I accrue.”',
+      body: '“Accrue” — from the Latin accrescere, to grow toward — is the accountant’s word for value that builds over time. That’s what a long-term portfolio does: it compounds, it doesn’t churn. Conjugated to the first person, the subject becomes you: your value accrues, your data accrues on your own machine, and nobody else keeps your ledger.',
+    },
     waitlist: {
       heading: 'Want the hosted beta?',
       sub: "We review requests by hand — drop your email and we'll send an invite code when yours comes up.",
@@ -74,6 +79,11 @@ export const strings = {
       },
     ],
     pointsShotCaption: '↳ Portfolios 视图 —— 按资产计算的 WACC/FIFO 成本核算',
+    nameNote: {
+      caption: '关于名字',
+      title: 'Accruo —— 拉丁语第一人称：「我累积」。',
+      body: '「Accrue」源自拉丁语 accrescere（向着生长），是会计里「应计、累积」的意思——长期投资的本质正是如此：靠时间复利，而不是频繁交易。把它变成第一人称，主语就是你自己：价值由你累积，数据在你自己的机器上增长，账本不属于任何平台。',
+    },
     waitlist: {
       heading: '想用托管版？',
       sub: '我们人工审核每一份申请——留下邮箱，轮到你时会收到邀请码。',

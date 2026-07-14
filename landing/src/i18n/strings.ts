@@ -58,6 +58,15 @@ export const strings = {
       terms: 'Terms',
       github: 'GitHub',
     },
+    notFound: {
+      title: 'Page not found — Accruo',
+      description: "This page doesn't exist.",
+      eyebrow: 'Ledger · Entry not found',
+      code: '404',
+      message: "This entry doesn't exist in the ledger.",
+      sub: "The page you're looking for has no record. Head back and we'll balance the books.",
+      cta: 'Back to Accruo',
+    },
   },
   zh: {
     title: 'Accruo — 你的持仓数据，只属于你，不属于券商。',
@@ -115,6 +124,15 @@ export const strings = {
       privacy: '隐私政策',
       terms: '服务条款',
       github: 'GitHub',
+    },
+    notFound: {
+      title: '页面不存在 — Accruo',
+      description: '这个页面不存在。',
+      eyebrow: '账本 · 无此分录',
+      code: '404',
+      message: '账本里没有这条分录。',
+      sub: '你访问的页面不存在，返回首页继续记你的账。',
+      cta: '返回 Accruo',
     },
   },
 } as const satisfies Record<Locale, unknown>;

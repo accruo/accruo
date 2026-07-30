@@ -3,25 +3,25 @@ export type Locale = 'en' | 'zh';
 export const strings = {
   en: {
     title: 'Accruo — Your holdings belong to you, not your broker.',
-    description: "Accruo is a self-hostable portfolio tracker for crypto and stocks. Self-host it, or request an invite to the hosted beta.",
+    description: 'Accruo is a portfolio tracker for crypto and stocks. Your complete data is always one download away. Request an invite to the hosted beta.',
     langSwitch: { label: '中文', href: '/zh' },
     nav: { signIn: 'Sign in' },
     hero: {
       title: 'Your holdings belong to you, not your broker.',
-      tag: 'Track crypto and stocks in one ledger — self-hosted, open source, or invite-only beta.',
-      ctaPrimary: 'View on GitHub',
-      ctaSecondary: 'Request an invite',
+      tag: 'Track crypto and stocks in one ledger. Your complete data is one download away, and closing your account is something you do yourself.',
+      ctaPrimary: 'Request an invite',
+      openSourceNote: 'Source release planned for Q4 2026 · AGPL-3.0',
     },
     points: [
       {
-        caption: 'SELF-HOST',
-        title: 'No lock-in, ever',
-        body: "AGPL-3.0. Self-host it, fork it, or export every transaction — whenever you want. What happened to Delta after eToro won't happen here.",
+        caption: 'YOUR DATA',
+        title: 'Leaving is never a negotiation',
+        body: 'Download your entire ledger as a JSON backup, or your transactions as CSV — no request, no reason, no waiting. Close your account yourself when you want to. Available today, not on a roadmap.',
       },
       {
         caption: 'ACCOUNTING',
         title: 'Cost basis, actually correct',
-        body: 'Choose WACC or FIFO. Every gain and loss is derived from your actual buys and sells — not a rounded guess.',
+        body: 'Choose WACC or FIFO. Every gain and loss is derived from your actual buys and sells — not a rounded guess. When a number can’t be determined, it says so instead of showing zero.',
       },
       {
         caption: 'COVERAGE',
@@ -30,16 +30,16 @@ export const strings = {
       },
     ],
     pointsShotCaption: '↳ Holdings — WACC/FIFO cost basis, computed per asset',
-    nameNote: {
-      caption: 'THE NAME',
-      title: 'Accruo — Latin first person: “I accrue.”',
-      body: '“Accrue” — from the Latin accrescere, to grow toward — is the accountant’s word for value that builds over time. That’s what a long-term portfolio does: it compounds, it doesn’t churn. Conjugated to the first person, the subject becomes you: your value accrues, your data accrues on your own machine, and nobody else keeps your ledger.',
-      entryWord: 'accruō',
-      entryMeta: 'v. — first person singular, present',
+    hosted: {
+      caption: 'THE HOSTED BETA',
+      title: 'What we store, and how you leave',
+      body: 'The hosted beta runs on our servers, which means your ledger lives in our database. We are not going to dress that up. What we can put in writing is the exit: your complete data is one download away, at any time, and you close your own account. If running it yourself is the only arrangement you would accept, that is what the source release is for.',
+      entryWord: 'hosted',
+      entryMeta: 'what this actually means',
       entryLines: [
-        ['time', 'value compounds; it isn’t churned'],
-        ['data', 'grows on your own machine'],
-        ['ledger', 'kept by you, answering to no one'],
+        ['stored', 'your transactions, portfolios and watchlist; your email and a bcrypt hash of your password'],
+        ['access', 'whoever runs the service technically can — that is what hosting is, not an exception we made'],
+        ['leaving', 'full JSON backup and transaction CSV, self-serve; account deletion, self-serve'],
       ],
     },
     waitlist: {
@@ -57,6 +57,7 @@ export const strings = {
       privacy: 'Privacy',
       terms: 'Terms',
       github: 'GitHub',
+      etymology: 'accruō — Latin, first person: “I accrue.”',
     },
     notFound: {
       title: 'Page not found — Accruo',
@@ -70,25 +71,25 @@ export const strings = {
   },
   zh: {
     title: 'Accruo — 你的持仓数据，只属于你，不属于券商。',
-    description: 'Accruo 是一个可自部署的加密货币与股票投资组合追踪工具。自己部署，或申请加入托管版内测。',
+    description: 'Accruo 是一个加密货币与股票投资组合追踪工具。你的完整数据随时可以整包下载。欢迎申请托管版内测。',
     langSwitch: { label: 'EN', href: '/' },
     nav: { signIn: '登录' },
     hero: {
       title: '你的持仓数据，只属于你，不属于券商。',
-      tag: '一个账本同时管理加密货币和股票——可自部署、开源，也可申请邀请制内测。',
-      ctaPrimary: '查看 GitHub 源码',
-      ctaSecondary: '申请内测邀请',
+      tag: '一个账本同时管理加密货币和股票。完整数据随时可以整包下载，账号也由你自己注销。',
+      ctaPrimary: '申请内测邀请',
+      openSourceNote: '源码开放计划于 2026 Q4 · AGPL-3.0',
     },
     points: [
       {
-        caption: '自部署',
-        title: '永不被绑架',
-        body: 'AGPL-3.0 开源协议，随时自部署、fork 或导出全部交易记录。Delta 被 eToro 收购后的遭遇，不会在这里重演。',
+        caption: '你的数据',
+        title: '离开从来不需要谈判',
+        body: '整个账本可以导出成 JSON 备份，交易记录可以导出成 CSV——不用申请、不用给理由、不用等。想走的时候账号自己注销。这些今天就能用，不在路线图上。',
       },
       {
         caption: '核算',
         title: '真实准确的成本核算',
-        body: 'WACC 或 FIFO 任选，每一笔盈亏都从你真实的买卖记录中计算得出——不是估算。',
+        body: 'WACC 或 FIFO 任选，每一笔盈亏都从你真实的买卖记录中计算得出——不是估算。某个数字算不出来的时候，它会说算不出来，而不是给你一个 0。',
       },
       {
         caption: '覆盖',
@@ -97,16 +98,16 @@ export const strings = {
       },
     ],
     pointsShotCaption: '↳ Holdings 视图 —— 按资产计算的 WACC/FIFO 成本核算',
-    nameNote: {
-      caption: '关于名字',
-      title: 'Accruo —— 拉丁语第一人称：「我累积」。',
-      body: '「Accrue」源自拉丁语 accrescere（向着生长），是会计里「应计、累积」的意思——长期投资的本质正是如此：靠时间复利，而不是频繁交易。把它变成第一人称，主语就是你自己：价值由你累积，数据在你自己的机器上增长，账本不属于任何平台。',
-      entryWord: 'accruō',
-      entryMeta: '动词 —— 第一人称单数，现在时',
+    hosted: {
+      caption: '关于托管版',
+      title: '我们存什么，以及你怎么随时离开',
+      body: '托管版跑在我们的服务器上，这意味着你的账本存在我们的数据库里。这件事我们不打算粉饰。能写进白纸黑字的是出口：你的完整数据随时可以一次下载带走，账号由你自己注销。如果你唯一能接受的安排是自己跑一套，那正是源码开放要解决的问题。',
+      entryWord: '托管版',
+      entryMeta: '这到底意味着什么',
       entryLines: [
-        ['时间', '价值靠复利累积，而非频繁买卖'],
-        ['数据', '在你自己的机器上增长'],
-        ['账本', '由你保管，不对任何平台负责'],
+        ['存什么', '你录入的交易、组合与关注列表；你的邮箱，以及密码的 bcrypt 哈希'],
+        ['谁能看到', '运行服务的人在技术上能——这是托管的定义，不是我们开的例外'],
+        ['怎么走', '完整 JSON 备份与交易 CSV，自助下载；账号注销，自助完成'],
       ],
     },
     waitlist: {
@@ -124,6 +125,7 @@ export const strings = {
       privacy: '隐私政策',
       terms: '服务条款',
       github: 'GitHub',
+      etymology: 'accruō —— 拉丁语第一人称：「我累积」。',
     },
     notFound: {
       title: '页面不存在 — Accruo',

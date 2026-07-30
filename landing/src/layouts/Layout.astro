@@ -84,9 +84,8 @@ const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
   .tag{font-size:clamp(15px,1.6vw,19px);color:#b8b2a4;line-height:1.6;max-width:34ch;margin:0 0 30px}
   .ctas{display:flex;gap:12px;flex-wrap:wrap}
   .cta-a{background:#c8a96e;color:#14120b;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:14.5px;padding:13px 24px;border-radius:7px;display:inline-block;border:none;cursor:pointer}
-  .cta-b{border:1px solid #3a3628;color:#f0ece4;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:14.5px;padding:12px 24px;border-radius:7px;display:inline-block;background:transparent;cursor:pointer}
   .cta-a:hover{filter:brightness(1.06)}
-  .cta-b:hover{border-color:#4a4636}
+  .os-note{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7a745f;margin:16px 0 0;letter-spacing:.02em}
 
   .panel{background:#1a1810;border:1px solid #2a2620;border-radius:12px;padding:26px;overflow:hidden}
   .panel img{display:block;width:100%;height:auto;border-radius:8px}
@@ -102,17 +101,17 @@ const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
   .pt-shot{display:block;width:100%;height:auto}
   .pt-shot-wrap figcaption{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7a745f;margin-top:10px}
 
-  .namenote{margin-top:clamp(48px,7vw,80px);border-top:1px solid #2a2620;padding-top:28px;max-width:1180px;display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
-  .namenote .n{font-family:'IBM Plex Mono',monospace;color:#c8a96e;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
-  .namenote h3{margin:0 0 8px;font-family:'Instrument Sans',sans-serif;font-size:clamp(17px,1.6vw,20px);font-weight:600}
-  .namenote p{margin:0;font-size:14.5px;color:#9c9689;line-height:1.6;max-width:72ch}
-  .name-entry{background:#1a1810;border:1px solid #2a2620;border-radius:10px;padding:22px 24px;font-family:'IBM Plex Mono',monospace;margin-top:24px}
-  .name-entry dl{margin:0}
-  .ne-word{font-size:26px;font-weight:600;letter-spacing:.02em}
-  .ne-meta{font-size:12px;color:#7a745f;margin:6px 0 16px}
-  .ne-row{display:grid;grid-template-columns:64px 1fr;gap:12px;font-size:12.5px;line-height:1.55;padding:7px 0;border-top:1px solid #24211a}
-  .ne-row dt{color:#c8a96e;margin:0}
-  .ne-row dd{color:#9c9689;margin:0}
+  .hosted{margin-top:clamp(48px,7vw,80px);border-top:1px solid #2a2620;padding-top:28px;max-width:1180px;display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+  .hosted .n{font-family:'IBM Plex Mono',monospace;color:#c8a96e;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+  .hosted h3{margin:0 0 8px;font-family:'Instrument Sans',sans-serif;font-size:clamp(17px,1.6vw,20px);font-weight:600}
+  .hosted p{margin:0;font-size:14.5px;color:#9c9689;line-height:1.6;max-width:72ch}
+  .hosted-entry{background:#1a1810;border:1px solid #2a2620;border-radius:10px;padding:22px 24px;font-family:'IBM Plex Mono',monospace;margin-top:24px}
+  .hosted-entry dl{margin:0}
+  .he-word{font-size:22px;font-weight:600;letter-spacing:.02em}
+  .he-meta{font-size:12px;color:#7a745f;margin:6px 0 16px}
+  .he-row{display:grid;grid-template-columns:76px 1fr;gap:12px;font-size:12.5px;line-height:1.55;padding:9px 0;border-top:1px solid #24211a}
+  .he-row dt{color:#c8a96e;margin:0}
+  .he-row dd{color:#9c9689;margin:0}
 
   .waitlist{margin-top:clamp(56px,8vw,96px);border-top:1px solid #2a2620;padding-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
   .waitlist h2{font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:clamp(22px,2.6vw,30px);margin:0 0 12px}
@@ -132,6 +131,7 @@ const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
 
   footer{max-width:1180px;margin:0 auto;padding:40px clamp(20px,5vw,48px) 60px;font-size:12.5px;color:#6f6a5c;display:flex;flex-wrap:wrap;gap:6px 14px}
   footer a:hover{color:#c8a96e}
+  .etym{font-family:'IBM Plex Mono',monospace;color:#7a745f}
 
   @media (max-width:820px){
     .hero{grid-template-columns:1fr}
@@ -139,8 +139,8 @@ const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
     .pt{padding:24px 0 6px}
     .pt:not(:first-child){padding-left:0;border-left:none;border-top:1px solid #2a2620}
     .pt-shot{min-width:820px}
-    .namenote{grid-template-columns:1fr}
-    .name-entry{margin-top:4px}
+    .hosted{grid-template-columns:1fr}
+    .hosted-entry{margin-top:4px}
     .waitlist{grid-template-columns:1fr}
   }
 </style>

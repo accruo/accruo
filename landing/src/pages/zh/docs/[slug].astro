@@ -1,0 +1,22 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import { FIRST_DOC_SLUG, getAllDocs } from '../../../data/docs';
+import type { DocPage } from '../../../data/docs-types';
+
+export function getStaticPaths() {
+  return getAllDocs('zh')
+    .filter((doc) => doc.slug !== FIRST_DOC_SLUG)
+    .map((doc) => ({
+      params: { slug: doc.slug },
+      props: { doc },
+    }));
+}
+
+interface Props {
+  doc: DocPage;
+}
+
+const { doc } = Astro.props;
+---
+
+<DocsLayout lang="zh" doc={doc} />

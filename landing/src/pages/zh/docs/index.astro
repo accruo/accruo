@@ -1,0 +1,8 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import { FIRST_DOC_SLUG, getDocBySlug } from '../../../data/docs';
+
+const doc = getDocBySlug('zh', FIRST_DOC_SLUG);
+---
+
+<DocsLayout lang="zh" doc={doc} />

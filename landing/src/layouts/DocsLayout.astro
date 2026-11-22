@@ -1,0 +1,388 @@
+---
+import Layout from './Layout.astro';
+import BrandLockup from '../components/BrandLockup.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import {
+  docHref,
+  docsUiStrings,
+  getDocGroups,
+  getPrevNext,
+} from '../data/docs';
+import type { DocPage, Locale } from '../data/docs-types';
+import '../styles/docs-layout.css';
+import '../styles/docs-content.css';
+
+interface Props {
+  lang: Locale;
+  doc: DocPage;
+}
+
+const { lang, doc } = Astro.props;
+const ui = docsUiStrings[lang];
+const groups = getDocGroups(lang);
+const { prev, next } = getPrevNext(lang, doc.slug);
+const enPath = docHref('en', doc.slug);
+const zhPath = docHref('zh', doc.slug);
+const langSwitchHref = lang === 'zh' ? enPath : zhPath;
+const initialSection = doc.sections[0]?.heading ?? doc.title;
+const year = new Date().getFullYear();
+---
+
+<Layout
+  lang={lang}
+  title={`${doc.title} — ${ui.docsTitleSuffix}`}
+  description={doc.description}
+  enPath={enPath}
+  zhPath={zhPath}
+>
+  <div class="docs-shell" data-docs-shell>
+    <div class="docs-banner" data-docs-banner>
+      <div class="docs-header-slot">
+        <header class="docs-header" data-docs-header data-state="static">
+          <div class="docs-header-inner">
+            <a class="docs-header-brand" href={ui.homeHref}>
+              <BrandLockup size={28} label={ui.siteBrand} />
+              <span class="docs-header-section-tag">{ui.docsEyebrow}</span>
+            </a>
+
+            <div class="docs-header-actions">
+              <a class="nav-link" href={docHref(lang, 'getting-started')}>{ui.navDocs}</a>
+              <a class="signin" href="https://app.accruo.dev/login">{ui.navSignIn}</a>
+              <a class="lang-switch" href={langSwitchHref}>{ui.langSwitchLabel}</a>
+              <ThemeToggle lang={lang} />
+            </div>
+          </div>
+        </header>
+      </div>
+
+      <div class="docs-banner-inner">
+        <p class="docs-banner-eyebrow">{ui.docsEyebrow}</p>
+        <h1>{doc.title}</h1>
+        <p class="docs-banner-lead">{doc.lead}</p>
+        <div class="docs-banner-meta">
+          <span>{doc.updatedAt}</span>
+          <span aria-hidden="true">·</span>
+          <span>{doc.readingTime}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="docs-body">
+      <aside class="docs-sidebar" aria-label={ui.sidebarAriaLabel}>
+        <div class="docs-search" data-docs-search data-has-query="false">
+          <svg
+            class="docs-search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            class="docs-search-input"
+            data-docs-search-input
+            placeholder={ui.searchPlaceholder}
+            aria-label={ui.searchLabel}
+            autocomplete="off"
+          />
+          <kbd class="docs-search-kbd" aria-hidden="true">{ui.searchShortcutHint}</kbd>
+        </div>
+
+        <div class="docs-nav-wrap" data-docs-nav-wrap>
+          <button
+            type="button"
+            class="docs-nav-arrow"
+            data-dir="up"
+            tabindex="-1"
+            aria-hidden="true"
+            title={ui.scrollUpLabel}
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m18 15-6-6-6 6" />
+            </svg>
+          </button>
+
+          <nav class="docs-nav-scroll" data-docs-nav-scroll aria-label={ui.sidebarAriaLabel}>
+            {groups.map((group) => (
+              <div class="docs-nav-group" data-docs-nav-group>
+                <p class="docs-nav-group-title">{group.title}</p>
+                <ul class="docs-nav-list">
+                  {group.items.map((item) => (
+                    <li class="docs-nav-item" data-docs-nav-item>
+                      <a
+                        class="docs-nav-link"
+                        href={item.href}
+                        aria-current={item.slug === doc.slug ? 'page' : undefined}
+                      >
+                        {item.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <p class="docs-nav-empty" data-docs-search-empty hidden>{ui.searchEmpty}</p>
+          </nav>
+
+          <button
+            type="button"
+            class="docs-nav-arrow"
+            data-dir="down"
+            tabindex="-1"
+            aria-hidden="true"
+            title={ui.scrollDownLabel}
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="docs-main">
+        <article class="docs-article" data-docs-article>
+          {doc.sections.map((section) => (
+            <section aria-labelledby={section.id}>
+              <h2 id={section.id}>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {section.bullets && (
+                <ul>
+                  {section.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              )}
+              {section.note && <aside class="docs-note">{section.note}</aside>}
+            </section>
+          ))}
+        </article>
+
+        <section class="docs-help" aria-labelledby="docs-help-heading">
+          <h2 class="docs-help-title" id="docs-help-heading">{ui.stillNeedHelpTitle}</h2>
+          <p class="docs-help-body">{ui.stillNeedHelpBody}</p>
+          <div class="docs-help-channels">
+            {ui.helpChannels.map((channel) => (
+              <a
+                class="docs-help-link"
+                href={channel.href}
+                target={channel.external ? '_blank' : undefined}
+                rel={channel.external ? 'noreferrer noopener' : undefined}
+              >
+                <span class="docs-help-channel-label">{channel.label}</span>
+                <span class="docs-help-channel-detail">{channel.detail}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <nav class="docs-pagination" aria-label="Pagination">
+          {prev ? (
+            <a class="docs-pagination-link" data-dir="prev" href={prev.href}>
+              <span class="docs-pagination-dir">{ui.prevLabel}</span>
+              <span class="docs-pagination-title">{prev.title}</span>
+            </a>
+          ) : (
+            <span class="docs-pagination-spacer" aria-hidden="true" />
+          )}
+
+          {next ? (
+            <a class="docs-pagination-link" data-dir="next" href={next.href}>
+              <span class="docs-pagination-dir">{ui.nextLabel}</span>
+              <span class="docs-pagination-title">{next.title}</span>
+            </a>
+          ) : (
+            <span class="docs-pagination-spacer" aria-hidden="true" />
+          )}
+        </nav>
+      </main>
+
+      <aside class="docs-outline" aria-label={ui.outlineAriaLabel}>
+        <p class="docs-outline-title">{ui.outlineTitle}</p>
+        <ul class="docs-outline-list">
+          {doc.sections.map((section, idx) => (
+            <li>
+              <a
+                class="docs-outline-link"
+                data-docs-outline-link
+                href={`#${section.id}`}
+                aria-current={idx === 0 ? 'location' : undefined}
+              >
+                {section.heading}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>accruo.dev</span>
+      <span aria-hidden="true">·</span>
+      <span class="etym">{ui.footerEtymology}</span>
+      <span aria-hidden="true">·</span>
+      <a href={ui.homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://app.accruo.dev/privacy">{ui.footerPrivacy}</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://app.accruo.dev/terms">{ui.footerTerms}</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/accruo/accruo">{ui.footerGithub}</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:support@accruo.dev">support@accruo.dev</a>
+      <span style="margin-left:auto">© {year}</span>
+    </footer>
+
+    <div class="docs-mobile-bar">
+      <button type="button" class="docs-mobile-trigger" data-open-sheet="docs-pages-sheet">
+        <svg
+          class="docs-mobile-trigger-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16" />
+          <path d="M4 12h16" />
+          <path d="M4 18h10" />
+        </svg>
+        <span>{ui.mobilePagesButton}</span>
+      </button>
+
+      <button type="button" class="docs-mobile-trigger" data-open-sheet="docs-outline-sheet">
+        <svg
+          class="docs-mobile-trigger-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M8 6h13" />
+          <path d="M8 12h13" />
+          <path d="M8 18h13" />
+          <path d="M3 6h.01" />
+          <path d="M3 12h.01" />
+          <path d="M3 18h.01" />
+        </svg>
+        <span class="docs-mobile-section-name" data-docs-mobile-section>{initialSection}</span>
+      </button>
+    </div>
+
+    <dialog id="docs-pages-sheet" class="docs-sheet" data-docs-sheet aria-labelledby="docs-pages-sheet-title">
+      <div class="docs-sheet-header">
+        <h2 class="docs-sheet-title" id="docs-pages-sheet-title">{ui.mobilePagesTitle}</h2>
+        <button type="button" class="docs-sheet-close" data-close-sheet aria-label={ui.closeLabel}>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="docs-sheet-body" aria-label={ui.mobilePagesTitle}>
+        {groups.map((group) => (
+          <div class="docs-sheet-group">
+            <p class="docs-sheet-group-title">{group.title}</p>
+            <ul class="docs-sheet-list">
+              {group.items.map((item) => (
+                <li>
+                  <a
+                    class="docs-sheet-link"
+                    href={item.href}
+                    aria-current={item.slug === doc.slug ? 'page' : undefined}
+                  >
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </dialog>
+
+    <dialog id="docs-outline-sheet" class="docs-sheet" data-docs-sheet aria-labelledby="docs-outline-sheet-title">
+      <div class="docs-sheet-header">
+        <h2 class="docs-sheet-title" id="docs-outline-sheet-title">{ui.mobileOutlineTitle}</h2>
+        <button type="button" class="docs-sheet-close" data-close-sheet aria-label={ui.closeLabel}>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="docs-sheet-body" aria-label={ui.mobileOutlineTitle}>
+        <ul class="docs-sheet-list">
+          {doc.sections.map((section, idx) => (
+            <li>
+              <a
+                class="docs-sheet-link"
+                data-docs-outline-link
+                href={`#${section.id}`}
+                aria-current={idx === 0 ? 'location' : undefined}
+              >
+                {section.heading}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </dialog>
+  </div>
+</Layout>
+
+<script>
+  import '../scripts/docs-layout';
+</script>

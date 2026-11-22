@@ -1,0 +1,61 @@
+---
+/**
+ * [INPUT]: depends on Locale type and tokens.css dual-theme classes (html.light, .kubai-duotone)
+ * [OUTPUT]: renders borderless ghost topbar toggle button switching Warm Dark <-> Warm Paper
+ * [POS]: global theme switcher widget in topbars across HomePage, NotFoundPage, and DocsLayout
+ */
+import type { Locale } from '../i18n/strings';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const label =
+  lang === 'zh'
+    ? '切换深色 / 浅色外观（Warm Dark / Warm Paper）'
+    : 'Toggle Warm Dark / Warm Paper theme';
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  data-kubai-trigger
+  aria-label={label}
+  title={label}
+>
+  <svg
+    class="kubai-duotone theme-icon theme-icon-sun"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4.25" fill="var(--kd-b)" stroke="currentColor" stroke-width="1.8" />
+    <path
+      d="M12 2.75V4.5M12 19.5V21.25M4.5 12H2.75M21.25 12H19.5M5.46 5.46L6.7 6.7M17.3 17.3L18.54 18.54M18.54 5.46L17.3 6.7M6.7 17.3L5.46 18.54"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+  </svg>
+  <svg
+    class="kubai-duotone theme-icon theme-icon-moon"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M20.2 14.35A8.25 8.25 0 0 1 9.65 3.8a8.25 8.25 0 1 0 10.55 10.55Z"
+      fill="var(--kd-b)"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</button>

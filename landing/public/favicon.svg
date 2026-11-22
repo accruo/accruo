@@ -1,4 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#14120b"/>
-  <text x="16" y="23" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#c8a96e" text-anchor="middle">A</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .disc { fill: #ffffff; stroke: #8a6a2f; stroke-opacity: 0.65; }
+    .ring-base { stroke: #1c1914; }
+    .ring-gold { stroke: #8a6a2f; }
+    .core-gold { fill: #8a6a2f; }
+    @media (prefers-color-scheme: dark) {
+      .disc { fill: #1c1a17; stroke: #c8a96e; stroke-opacity: 0.65; }
+      .ring-base { stroke: #f0ece4; }
+      .ring-gold { stroke: #c8a96e; }
+      .core-gold { fill: #c8a96e; }
+    }
+  </style>
+  <circle class="disc" cx="16" cy="16" r="15.25" stroke-width="1.35"/>
+  <g transform="translate(3.52, 3.52) scale(0.78)">
+    <path class="ring-base" d="M19.17 21.67 A7.00 7.00 0 1 1 7.11 14.70 M11.44 11.91 A7.00 7.00 0 0 1 19.42 16.52" stroke-width="2.2" stroke-linecap="butt"/>
+    <path class="ring-base" d="M13.93 23.39 A7.00 7.00 0 0 1 13.93 14.17 M18.52 11.81 A7.00 7.00 0 1 1 18.52 25.75" stroke-width="2.2" stroke-linecap="butt"/>
+    <path class="ring-gold" d="M10.31 17.31 A7.00 7.00 0 1 1 22.38 10.34 M22.62 15.49 A7.00 7.00 0 0 1 14.65 20.10" stroke-width="2.2" stroke-linecap="butt"/>
+    <path class="core-gold" d="M16 15.53 L17.40 16.93 L16 18.33 L14.60 16.93 Z"/>
+  </g>
 </svg>

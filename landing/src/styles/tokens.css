@@ -1,0 +1,184 @@
+/*
+ * [INPUT]: root document element and optional html.light class for Warm Paper theme
+ * [OUTPUT]: canonical Warm Dark & Warm Paper color tokens, 4px continuous corner ladder, motion curves/durations, duotone helper tokens, and progressive CJK/English typography rules
+ * [POS]: base design-system stylesheet imported first in Layout.astro
+ */
+
+:root {
+  --bg: #14120b;
+  --panel: #1c1a17;
+  --panel-2: #201e1a;
+  --surface-1: rgba(255, 248, 235, 0.032);
+  --surface-h: rgba(255, 248, 235, 0.06);
+  --border: rgba(255, 248, 220, 0.072);
+  --border-2: rgba(255, 248, 220, 0.13);
+  --t1: #f0ece4;
+  --t2: #9c9689;
+  --t3: #767065;
+  --acc: #c8a96e;
+  --primary-bg: #c8a96e;
+  --primary-fg: #14120b;
+  --focus-ring: #e2bd78;
+  --pos: #3fb950;
+  --neg: #f0616d;
+  --shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 10px 30px rgba(5, 3, 1, 0.6);
+
+  /* 4px Radius Grid */
+  --r-sm: 4px;
+  --r: 8px;
+  --r-card: 16px;
+  --r-dialog: 24px;
+
+  /* Motion Curves & Durations */
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);
+  --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.42, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --duration-hover: 120ms;
+  --duration-sm: 220ms;
+  --duration-sm-out: 160ms;
+  --duration-md: 300ms;
+  --duration-md-out: 200ms;
+
+  /* Typography */
+  --font-sans: 'Hanken Grotesk', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: 'Instrument Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+
+html.light {
+  --bg: #faf8f4;
+  --panel: #ffffff;
+  --panel-2: #ffffff;
+  --surface-1: rgba(0, 0, 0, 0.035);
+  --surface-h: rgba(0, 0, 0, 0.06);
+  --border: rgba(0, 0, 0, 0.09);
+  --border-2: rgba(0, 0, 0, 0.14);
+  --t1: #1a1714;
+  --t2: #5e5a53;
+  --t3: #837d75;
+  --acc: #8a6a2f;
+  --primary-bg: #16171a;
+  --primary-fg: #faf8f4;
+  --focus-ring: #7a5318;
+  --pos: #1f9d57;
+  --neg: #d83a48;
+  --shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Base Reset & Progressive Surface Polish ────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@supports (corner-shape: superellipse(1.25)) {
+  :where(*) {
+    corner-shape: superellipse(1.25);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--t1);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── Typography & CJK Polish ────────────────────────────────────────────── */
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+
+.os-note,
+.he-meta,
+.he-row,
+.nf-code,
+.form-msg,
+.docs-banner-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+:lang(zh) {
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
+}
+
+:lang(zh) :is(code, pre, kbd, input, textarea, .os-note, .etym) {
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+}
+
+/* ── Duotone Theme Icon Visibility ──────────────────────────────────────── */
+
+.kubai-duotone {
+  --kd-b: color-mix(in srgb, currentColor 32%, var(--panel));
+}
+
+html.light .kubai-duotone {
+  --kd-b: color-mix(in srgb, currentColor 28%, var(--panel));
+}
+
+.theme-icon-moon {
+  display: none;
+}
+
+html.light .theme-icon-sun {
+  display: none;
+}
+
+html.light .theme-icon-moon {
+  display: block;
+}
+
+/* ── Brand Lockup & Circular Medallion Preservation ─────────────────────── */
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  corner-shape: round;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--t1);
+  line-height: 1;
+  white-space: nowrap;
+}

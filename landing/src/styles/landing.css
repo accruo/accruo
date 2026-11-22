@@ -1,0 +1,489 @@
+/*
+ * [INPUT]: consumes semantic variables from tokens.css
+ * [OUTPUT]: styles landing page header, hero showcase, 3-column principles, hosted disclosure card, waitlist form, and shared footer
+ * [POS]: primary marketing & 404 layout stylesheet imported in Layout.astro
+ */
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 48px);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: clamp(20px, 4vw, 32px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link,
+.signin,
+.lang-switch,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border-radius: var(--r);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color var(--duration-hover) var(--ease-out),
+    border-color var(--duration-hover) var(--ease-out),
+    color var(--duration-hover) var(--ease-out);
+}
+
+.nav-link {
+  padding: 0 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--t2);
+}
+
+.nav-link:hover {
+  background: var(--surface-h);
+  color: var(--t1);
+}
+
+.signin {
+  padding: 0 12px;
+  color: var(--acc);
+  border: 1px solid var(--border-2);
+  background: transparent;
+}
+
+.signin:hover {
+  border-color: var(--acc);
+  background: var(--surface-1);
+}
+
+.lang-switch {
+  padding: 0 10px;
+  color: var(--t2);
+  border: 1px solid var(--border);
+  background: transparent;
+}
+
+.lang-switch:hover {
+  color: var(--t1);
+  border-color: var(--border-2);
+  background: var(--surface-h);
+}
+
+.theme-toggle {
+  width: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--t2);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-h);
+  color: var(--t1);
+}
+
+/* ── Hero & Specimen Stage ──────────────────────────────────────────────── */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding-top: clamp(20px, 5vw, 40px);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--t1);
+  margin: 0 0 20px;
+}
+
+.tag {
+  font-size: clamp(15px, 1.6vw, 19px);
+  color: var(--t2);
+  line-height: 1.6;
+  max-width: 36ch;
+  margin: 0 0 30px;
+}
+
+.ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cta-a {
+  background: var(--primary-bg);
+  color: var(--primary-fg);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14.5px;
+  padding: 12px 24px;
+  border-radius: var(--r);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity var(--duration-hover) var(--ease-out);
+}
+
+.cta-a:hover {
+  opacity: 0.9;
+}
+
+.cta-a:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.os-note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--t3);
+  margin: 16px 0 0;
+  letter-spacing: 0.02em;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r);
+}
+
+.panel img.shot-light,
+.pt-shot-scroll img.shot-light {
+  display: none;
+}
+
+html.light .panel img.shot-dark,
+html.light .pt-shot-scroll img.shot-dark {
+  display: none;
+}
+
+html.light .panel img.shot-light,
+html.light .pt-shot-scroll img.shot-light {
+  display: block;
+}
+
+/* ── Principles & Holdings Showcase ─────────────────────────────────────── */
+
+.points {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+  margin-top: clamp(48px, 7vw, 80px);
+  border-top: 1px solid var(--border);
+  max-width: 1180px;
+}
+
+.pt {
+  padding: 28px clamp(20px, 2.6vw, 32px) 6px 0;
+}
+
+.pt:not(:first-child) {
+  padding-left: clamp(20px, 2.6vw, 32px);
+  border-left: 1px solid var(--border);
+}
+
+.pt .n,
+.hosted .n {
+  font-family: var(--font-mono);
+  color: var(--acc);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.pt h3,
+.hosted h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 600;
+  color: var(--t1);
+}
+
+.pt p,
+.hosted p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--t2);
+  line-height: 1.6;
+}
+
+.hosted p {
+  max-width: 72ch;
+}
+
+.pt-shot-wrap {
+  margin: 28px 0 0;
+  max-width: 1180px;
+}
+
+.pt-shot-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.pt-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r);
+}
+
+.pt-shot-wrap figcaption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--t3);
+  margin-top: 10px;
+}
+
+/* ── Hosted Beta Disclosure & Waitlist Form ─────────────────────────────── */
+
+.hosted {
+  margin-top: clamp(48px, 7vw, 80px);
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.hosted-entry {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 20px 24px;
+  font-family: var(--font-mono);
+  margin-top: 24px;
+}
+
+.hosted-entry dl {
+  margin: 0;
+}
+
+.he-word {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--t1);
+}
+
+.he-meta {
+  font-size: 12px;
+  color: var(--t3);
+  margin: 6px 0 16px;
+}
+
+.he-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+
+.he-row dt {
+  color: var(--acc);
+  margin: 0;
+}
+
+.he-row dd {
+  color: var(--t2);
+  margin: 0;
+}
+
+.waitlist {
+  margin-top: clamp(56px, 8vw, 96px);
+  border-top: 1px solid var(--border);
+  padding-top: clamp(40px, 6vw, 64px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.waitlist h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(22px, 2.6vw, 30px);
+  color: var(--t1);
+  margin: 0 0 12px;
+}
+
+.waitlist .sub {
+  font-size: 14.5px;
+  color: var(--t2);
+  line-height: 1.6;
+  max-width: 38ch;
+  margin: 0;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+input[type='email'],
+textarea {
+  background: var(--panel);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r);
+  color: var(--t1);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  padding: 12px 14px;
+  width: 100%;
+  transition: border-color var(--duration-hover) var(--ease-out);
+}
+
+input[type='email']::placeholder,
+textarea::placeholder {
+  color: var(--t3);
+}
+
+input[type='email']:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--acc);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.submit-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-msg {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.form-msg.ok {
+  color: var(--pos);
+}
+
+.form-msg.err {
+  color: var(--neg);
+}
+
+footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px clamp(20px, 5vw, 48px) 60px;
+  font-size: 12.5px;
+  color: var(--t3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+footer a:hover {
+  color: var(--acc);
+}
+
+.etym {
+  font-family: var(--font-mono);
+  color: var(--t3);
+}
+
+/* ── Responsive & Reduced Motion ────────────────────────────────────────── */
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .points {
+    grid-template-columns: 1fr;
+  }
+  .pt {
+    padding: 24px 0 6px;
+  }
+  .pt:not(:first-child) {
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+  .pt-shot {
+    min-width: 820px;
+  }
+  .hosted {
+    grid-template-columns: 1fr;
+  }
+  .hosted-entry {
+    margin-top: 4px;
+  }
+  .waitlist {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link,
+  .signin,
+  .lang-switch,
+  .theme-toggle,
+  .cta-a,
+  input[type='email'],
+  textarea {
+    transition: opacity 150ms var(--ease-out);
+  }
+}

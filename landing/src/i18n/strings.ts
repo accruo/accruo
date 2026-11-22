@@ -5,7 +5,7 @@ export const strings = {
     title: 'Accruo — Your holdings belong to you, not your broker.',
     description: 'Accruo is a portfolio tracker for crypto and stocks. Your complete data is always one download away. Request an invite to the hosted beta.',
     langSwitch: { label: '中文', href: '/zh' },
-    nav: { signIn: 'Sign in' },
+    nav: { docs: 'Docs', docsHref: '/docs/', signIn: 'Sign in' },
     hero: {
       title: 'Your holdings belong to you, not your broker.',
       tag: 'Track crypto and stocks in one ledger. Your complete data is one download away, and closing your account is something you do yourself.',
@@ -54,6 +54,7 @@ export const strings = {
       invalidEmail: 'Enter a valid email address.',
     },
     footer: {
+      docs: 'Docs',
       privacy: 'Privacy',
       terms: 'Terms',
       github: 'GitHub',
@@ -73,7 +74,7 @@ export const strings = {
     title: 'Accruo — 你的持仓数据，只属于你，不属于券商。',
     description: 'Accruo 是一个加密货币与股票投资组合追踪工具。你的完整数据随时可以整包下载。欢迎申请托管版内测。',
     langSwitch: { label: 'EN', href: '/' },
-    nav: { signIn: '登录' },
+    nav: { docs: '文档', docsHref: '/zh/docs/', signIn: '登录' },
     hero: {
       title: '你的持仓数据，只属于你，不属于券商。',
       tag: '一个账本同时管理加密货币和股票。完整数据随时可以整包下载，账号也由你自己注销。',
@@ -97,7 +98,7 @@ export const strings = {
         body: 'BNB 和 AAPL 放在同一张表里，不用再打开三个 App 才能搞清楚自己到底值多少钱。',
       },
     ],
-    pointsShotCaption: '↳ Holdings 视图 —— 按资产计算的 WACC/FIFO 成本核算',
+    pointsShotCaption: '↳ 持仓视图 —— 按资产计算的 WACC/FIFO 成本核算',
     hosted: {
       caption: '关于托管版',
       title: '我们存什么，以及你怎么随时离开',
@@ -122,6 +123,7 @@ export const strings = {
       invalidEmail: '请输入有效的邮箱地址。',
     },
     footer: {
+      docs: '文档',
       privacy: '隐私政策',
       terms: '服务条款',
       github: 'GitHub',

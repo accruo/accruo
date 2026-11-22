@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import BrandLockup from './BrandLockup.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import { strings, type Locale } from '../i18n/strings';
 
 interface Props {
@@ -17,12 +19,13 @@ const home = lang === 'zh' ? '/zh/' : '/';
   <div class="wrap">
     <div class="topbar">
       <a class="brand" href={home}>
-        <img src="/favicon.svg" alt="" width="22" height="22" />
-        <span>Accruo</span>
+        <BrandLockup size={32} />
       </a>
       <div class="topbar-right">
+        <a class="nav-link" href={t.nav.docsHref}>{t.nav.docs}</a>
         <a class="signin" href="https://app.accruo.dev/login">{t.nav.signIn}</a>
         <a class="lang-switch" href={t.langSwitch.href}>{t.langSwitch.label}</a>
+        <ThemeToggle lang={lang} />
       </div>
     </div>
 
@@ -38,6 +41,8 @@ const home = lang === 'zh' ? '/zh/' : '/';
   <footer>
     <span>accruo.dev</span>
     <span>·</span>
+    <a href={t.nav.docsHref}>{t.footer.docs}</a>
+    <span>·</span>
     <a href="https://app.accruo.dev/privacy">{t.footer.privacy}</a>
     <span>·</span>
     <a href="https://app.accruo.dev/terms">{t.footer.terms}</a>
@@ -50,8 +55,6 @@ const home = lang === 'zh' ? '/zh/' : '/';
 </Layout>
 
 <style>
-  /* Fitting-room direction A "巨型账本编号" — reuses the site's own mono-eyebrow
-     convention (see .pt .n) and the primary gold CTA (.cta-a) from Layout.astro. */
   .nf-stage{
     min-height:min(60vh,520px);
     display:flex;
@@ -60,31 +63,32 @@ const home = lang === 'zh' ? '/zh/' : '/';
     padding:clamp(32px,8vw,64px) 0 clamp(40px,8vw,72px);
   }
   .nf-eyebrow{
-    font-family:'IBM Plex Mono',monospace;
-    color:#c8a96e;
+    font-family:var(--font-mono);
+    color:var(--acc);
     font-size:12px;
     letter-spacing:.14em;
     text-transform:uppercase;
   }
   .nf-code{
-    font-family:'Instrument Sans',sans-serif;
+    font-family:var(--font-display);
     font-weight:700;
     font-size:clamp(72px,14vw,148px);
     line-height:.85;
     letter-spacing:-.03em;
-    color:#f0ece4;
+    color:var(--t1);
     margin:14px 0 12px;
   }
   .nf-msg{
-    font-family:'Instrument Sans',sans-serif;
+    font-family:var(--font-display);
     font-size:clamp(19px,2.4vw,24px);
     font-weight:600;
+    color:var(--t1);
     margin:0 0 8px;
     max-width:30ch;
   }
   .nf-sub{
     font-size:14.5px;
-    color:#9c9689;
+    color:var(--t2);
     line-height:1.6;
     max-width:44ch;
     margin:0 0 26px;

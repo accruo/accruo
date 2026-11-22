@@ -1,10 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import BrandLockup from './BrandLockup.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import { strings, type Locale } from '../i18n/strings';
 import overviewShot from '../assets/screenshots/overview.png';
+import overviewLightShot from '../assets/screenshots/overview-light.png';
 import portfoliosShot from '../assets/screenshots/portfolios.png';
+import portfoliosLightShot from '../assets/screenshots/portfolios-light.png';
 
 interface Props {
   lang: Locale;
@@ -20,12 +24,13 @@ const home = lang === 'zh' ? '/zh/' : '/';
   <div class="wrap">
     <div class="topbar">
       <a class="brand" href={home}>
-        <img src="/favicon.svg" alt="" width="22" height="22" />
-        <span>Accruo</span>
+        <BrandLockup size={32} />
       </a>
       <div class="topbar-right">
+        <a class="nav-link" href={t.nav.docsHref}>{t.nav.docs}</a>
         <a class="signin" href="https://app.accruo.dev/login">{t.nav.signIn}</a>
         <a class="lang-switch" href={t.langSwitch.href}>{t.langSwitch.label}</a>
+        <ThemeToggle lang={lang} />
       </div>
     </div>
 
@@ -40,14 +45,25 @@ const home = lang === 'zh' ? '/zh/' : '/';
       </div>
       <div class="panel">
         <Image
+          class="shot-dark"
           src={overviewShot}
-          alt="Accruo Overview: total value, portfolio performance chart"
+          alt="Accruo Overview (Warm Dark): portfolio KPIs, dual-pass realized summary, and performance curve"
           width={1152}
           densities={[1, 2]}
           format="webp"
           quality={85}
           loading="eager"
           fetchpriority="high"
+        />
+        <Image
+          class="shot-light"
+          src={overviewLightShot}
+          alt="Accruo Overview (Warm Paper): portfolio KPIs, dual-pass realized summary, and performance curve"
+          width={1152}
+          densities={[1, 2]}
+          format="webp"
+          quality={85}
+          loading="eager"
         />
       </div>
     </div>
@@ -65,9 +81,19 @@ const home = lang === 'zh' ? '/zh/' : '/';
     <figure class="pt-shot-wrap">
       <div class="pt-shot-scroll">
         <Image
-          class="pt-shot"
+          class="pt-shot shot-dark"
           src={portfoliosShot}
-          alt="Accruo Portfolios: WACC/FIFO cost basis, per-asset gain/loss"
+          alt="Accruo Holdings (Warm Dark): WACC/FIFO cost basis and per-asset gain/loss table"
+          width={1150}
+          densities={[1, 2]}
+          format="webp"
+          quality={85}
+          loading="lazy"
+        />
+        <Image
+          class="pt-shot shot-light"
+          src={portfoliosLightShot}
+          alt="Accruo Holdings (Warm Paper): WACC/FIFO cost basis and per-asset gain/loss table"
           width={1150}
           densities={[1, 2]}
           format="webp"
@@ -108,6 +134,8 @@ const home = lang === 'zh' ? '/zh/' : '/';
     <span>accruo.dev</span>
     <span>·</span>
     <span class="etym">{t.footer.etymology}</span>
+    <span>·</span>
+    <a href={t.nav.docsHref}>{t.footer.docs}</a>
     <span>·</span>
     <a href="https://app.accruo.dev/privacy">{t.footer.privacy}</a>
     <span>·</span>

@@ -1,0 +1,20 @@
+---
+/**
+ * [INPUT]: composes BrandMark and display typography tokens (--font-display, --t1)
+ * [OUTPUT]: renders canonical E2 medallion + tracked uppercase ACCRUO brand lockup
+ * [POS]: shared brand header lockup used across HomePage, NotFoundPage, and DocsLayout
+ */
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+  size?: number;
+  label?: string;
+}
+
+const { size = 32, label = 'Accruo' } = Astro.props;
+---
+
+<span class="brand-lockup">
+  <BrandMark size={size} />
+  <span class="brand-wordmark">{label}</span>
+</span>

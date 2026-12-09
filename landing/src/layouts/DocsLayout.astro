@@ -47,7 +47,7 @@ const year = new Date().getFullYear();
 
             <div class="docs-header-actions">
               <a class="nav-link" href={docHref(lang, 'getting-started')}>{ui.navDocs}</a>
-              <a class="signin" href="https://app.accruo.dev/login">{ui.navSignIn}</a>
+              <a class="signin" href="https://web.holdify.app/login">{ui.navSignIn}</a>
               <a class="lang-switch" href={langSwitchHref}>{ui.langSwitchLabel}</a>
               <ThemeToggle lang={lang} />
             </div>
@@ -244,19 +244,19 @@ const year = new Date().getFullYear();
     </div>
 
     <footer class="docs-footer">
-      <span>accruo.dev</span>
+      <span>holdify.app</span>
       <span aria-hidden="true">·</span>
       <span class="etym">{ui.footerEtymology}</span>
       <span aria-hidden="true">·</span>
       <a href={ui.homeHref}>{ui.homeLabel}</a>
       <span aria-hidden="true">·</span>
-      <a href="https://app.accruo.dev/privacy">{ui.footerPrivacy}</a>
+      <a href="https://web.holdify.app/privacy">{ui.footerPrivacy}</a>
       <span aria-hidden="true">·</span>
-      <a href="https://app.accruo.dev/terms">{ui.footerTerms}</a>
+      <a href="https://web.holdify.app/terms">{ui.footerTerms}</a>
       <span aria-hidden="true">·</span>
-      <a href="https://github.com/accruo/accruo">{ui.footerGithub}</a>
+      <a href="https://github.com/holdifyapp/holdify">{ui.footerGithub}</a>
       <span aria-hidden="true">·</span>
-      <a href="mailto:support@accruo.dev">support@accruo.dev</a>
+      <a href="mailto:support@holdify.app">support@holdify.app</a>
       <span style="margin-left:auto">© {year}</span>
     </footer>
 

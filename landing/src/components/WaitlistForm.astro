@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const API_BASE = import.meta.env.DEV ? 'http://localhost:8400' : 'https://app.accruo.dev';
+const API_BASE = import.meta.env.DEV ? 'http://localhost:8400' : 'https://web.holdify.app';
 ---
 
 <form id="waitlist-form" data-api-base={API_BASE} novalidate>

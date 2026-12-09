@@ -1,7 +1,8 @@
 /*
  * [INPUT]: consumes semantic variables from tokens.css
- * [OUTPUT]: styles landing page header, hero showcase, 3-column principles, hosted disclosure card, waitlist form, and shared footer
+ * [OUTPUT]: styles landing page header, hero showcase, 3-column principles, 6-tracker migration ledger, hosted disclosure card, waitlist form, and shared footer
  * [POS]: primary marketing & 404 layout stylesheet imported in Layout.astro
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 .wrap {
@@ -220,6 +221,7 @@ html.light .pt-shot-scroll img.shot-light {
 }
 
 .pt .n,
+.migration .n,
 .hosted .n {
   font-family: var(--font-mono);
   color: var(--acc);
@@ -230,6 +232,7 @@ html.light .pt-shot-scroll img.shot-light {
 }
 
 .pt h3,
+.migration h3,
 .hosted h3 {
   margin: 0 0 8px;
   font-family: var(--font-display);
@@ -239,6 +242,7 @@ html.light .pt-shot-scroll img.shot-light {
 }
 
 .pt p,
+.migration p,
 .hosted p {
   margin: 0;
   font-size: 14.5px;
@@ -277,6 +281,126 @@ html.light .pt-shot-scroll img.shot-light {
   font-size: 12px;
   color: var(--t3);
   margin-top: 10px;
+}
+
+/* ── One-Step Competitor & Broker Migration Matrix ──────────────────────── */
+
+.migration {
+  margin-top: clamp(48px, 7vw, 80px);
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: 1fr 1.38fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.mig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--acc);
+  transition: color var(--duration-hover) var(--ease-out);
+}
+
+.mig-link:hover {
+  color: var(--t1);
+}
+
+.mig-arrow {
+  display: inline-block;
+  transition: transform var(--duration-hover) var(--ease-out);
+}
+
+.mig-link:hover .mig-arrow {
+  transform: translateX(3px);
+}
+
+.mig-ledger {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.mig-group-head {
+  padding: 13px 20px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acc);
+  border-bottom: 1px solid var(--border);
+}
+
+.mig-list {
+  margin: 0;
+}
+
+.mig-row {
+  display: grid;
+  grid-template-columns: 172px 1fr;
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mig-row dt {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mig-name {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--t1);
+}
+
+.mig-ext {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--t3);
+  white-space: nowrap;
+}
+
+.mig-row dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--t2);
+}
+
+.mig-foot {
+  display: grid;
+  grid-template-columns: 172px 1fr;
+  gap: 14px;
+  align-items: baseline;
+  padding: 12px 20px;
+  background: var(--surface-1);
+}
+
+.mig-foot-k {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+
+.mig-foot-v {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--t2);
 }
 
 /* ── Hosted Beta Disclosure & Waitlist Form ─────────────────────────────── */
@@ -320,7 +444,7 @@ html.light .pt-shot-scroll img.shot-light {
 
 .he-row {
   display: grid;
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: minmax(88px, auto) 1fr;
   gap: 12px;
   font-size: 12.5px;
   line-height: 1.55;
@@ -465,6 +589,9 @@ footer a:hover {
   .pt-shot {
     min-width: 820px;
   }
+  .migration {
+    grid-template-columns: 1fr;
+  }
   .hosted {
     grid-template-columns: 1fr;
   }
@@ -476,14 +603,36 @@ footer a:hover {
   }
 }
 
+@media (max-width: 560px) {
+  .mig-row,
+  .mig-foot {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 11px 16px;
+  }
+  .mig-row dt {
+    justify-content: flex-start;
+  }
+  .mig-group-head {
+    padding: 12px 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav-link,
   .signin,
   .lang-switch,
   .theme-toggle,
   .cta-a,
+  .mig-link,
   input[type='email'],
   textarea {
     transition: opacity 150ms var(--ease-out);
+  }
+  .mig-arrow {
+    transition: none;
+  }
+  .mig-link:hover .mig-arrow {
+    transform: none;
   }
 }

@@ -13,10 +13,10 @@ export const FIRST_DOC_SLUG = 'getting-started';
 
 export const docsUiStrings: Record<Locale, DocsUiStrings> = {
   en: {
-    siteBrand: 'Accruo',
+    siteBrand: 'Holdify',
     homeLabel: 'Home',
     homeHref: '/',
-    docsTitleSuffix: 'Accruo Docs',
+    docsTitleSuffix: 'Holdify Docs',
     docsEyebrow: 'Help Center',
     searchPlaceholder: 'Filter guides…',
     searchLabel: 'Filter documentation pages',
@@ -33,13 +33,13 @@ export const docsUiStrings: Record<Locale, DocsUiStrings> = {
     helpChannels: [
       {
         label: 'Email support',
-        detail: 'support@accruo.dev',
-        href: 'mailto:support@accruo.dev',
+        detail: 'support@holdify.app',
+        href: 'mailto:support@holdify.app',
       },
       {
         label: 'GitHub Issues',
-        detail: 'accruo/accruo',
-        href: 'https://github.com/accruo/accruo/issues',
+        detail: 'holdifyapp/holdify',
+        href: 'https://github.com/holdifyapp/holdify/issues',
         external: true,
       },
     ],
@@ -57,13 +57,13 @@ export const docsUiStrings: Record<Locale, DocsUiStrings> = {
     footerPrivacy: 'Privacy',
     footerTerms: 'Terms',
     footerGithub: 'GitHub',
-    footerEtymology: 'accruō — Latin, first person: “I accrue.”',
+    footerEtymology: 'Hold what you own.',
   },
   zh: {
-    siteBrand: 'Accruo',
+    siteBrand: 'Holdify',
     homeLabel: '首页',
     homeHref: '/zh/',
-    docsTitleSuffix: 'Accruo 帮助中心',
+    docsTitleSuffix: 'Holdify 帮助中心',
     docsEyebrow: '帮助中心',
     searchPlaceholder: '筛选文档…',
     searchLabel: '筛选帮助中心文档',
@@ -80,13 +80,13 @@ export const docsUiStrings: Record<Locale, DocsUiStrings> = {
     helpChannels: [
       {
         label: '邮件支持',
-        detail: 'support@accruo.dev',
-        href: 'mailto:support@accruo.dev',
+        detail: 'support@holdify.app',
+        href: 'mailto:support@holdify.app',
       },
       {
         label: 'GitHub 社区与反馈',
-        detail: 'accruo/accruo',
-        href: 'https://github.com/accruo/accruo/issues',
+        detail: 'holdifyapp/holdify',
+        href: 'https://github.com/holdifyapp/holdify/issues',
         external: true,
       },
     ],
@@ -104,7 +104,7 @@ export const docsUiStrings: Record<Locale, DocsUiStrings> = {
     footerPrivacy: '隐私政策',
     footerTerms: '服务条款',
     footerGithub: 'GitHub',
-    footerEtymology: 'accruō —— 拉丁语第一人称：「我累积」。',
+    footerEtymology: '掌握你真正拥有的每一笔资产。',
   },
 };
 

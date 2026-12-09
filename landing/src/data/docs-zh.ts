@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: depends on DocGroupMeta and DocPage contracts from ./docs-types
+ * [OUTPUT]: exports Simplified Chinese Help Center navigation groups (`docGroupsZh`) and article corpus (`docsZh`)
+ * [POS]: Chinese documentation data source in landing/src/data/ paired 1:1 with docs-en.ts
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import type { DocGroupMeta, DocPage } from './docs-types';
 
 export const docGroupsZh: DocGroupMeta[] = [
@@ -12,18 +18,18 @@ export const docsZh: DocPage[] = [
   {
     slug: 'getting-started',
     groupId: 'getting-started',
-    title: 'Accruo 快速上手指南',
-    description: '了解 Accruo 如何围绕不可变交易账本推导持仓与收益，以及首次使用应完成的步骤。',
+    title: 'Holdify 快速上手指南',
+    description: '了解 Holdify 如何围绕不可变交易账本推导持仓与收益，以及首次使用应完成的步骤。',
     updatedAt: '2026 年 11 月更新',
     readingTime: '约 4 分钟阅读',
-    lead: 'Accruo 是为看重每一笔成本来源的投资者打造 Portfolio 追踪工具。你不需要手动修改持仓余额，只需记录真实交易，Accruo 会从账本实时推导出持仓、成本基础与历史回报。',
+    lead: 'Holdify 是为看重每一笔成本来源的投资者打造 Portfolio 追踪工具。你不需要手动修改持仓余额，只需记录真实交易，Holdify 会从账本实时推导出持仓、成本基础与历史回报。',
     sections: [
       {
         id: 'how-accruo-thinks',
         heading: '账本模型如何运作',
         paragraphs: [
           '你在总览或持仓页看到的每一项余额，都直接由原始交易记录计算得出，不存在会与流水脱节的隐藏余额字段。',
-          '每当你录入买入、卖出、划转、充值或分红，Accruo 都会按时间顺序重演账本，确保已实现盈亏、未实现盈亏与历史曲线始终一致。',
+          '每当你录入买入、卖出、划转、充值或分红，Holdify 都会按时间顺序重演账本，确保已实现盈亏、未实现盈亏与历史曲线始终一致。',
         ],
         bullets: [
           '交易是不可变的事实分录：买入、卖出、划转、现金流与公司行动。',
@@ -72,7 +78,7 @@ export const docsZh: DocPage[] = [
     description: '按投资目标划分组合，同时追踪每一份资产实际存放在哪个券商或钱包。',
     updatedAt: '2026 年 11 月更新',
     readingTime: '约 4 分钟阅读',
-    lead: 'Accruo 将逻辑上的「投资组合」（为什么要持有）与物理上的「托管账户」（资产实际在哪里）明确分开，防止在不同平台间划转资产时出现重复计算或成本丢失。',
+    lead: 'Holdify 将逻辑上的「投资组合」（为什么要持有）与物理上的「托管账户」（资产实际在哪里）明确分开，防止在不同平台间划转资产时出现重复计算或成本丢失。',
     sections: [
       {
         id: 'portfolios-vs-accounts',
@@ -114,7 +120,7 @@ export const docsZh: DocPage[] = [
     description: '配置主/副展示币种、涨跌配色习惯、字体与中英文双语界面。',
     updatedAt: '2026 年 11 月更新',
     readingTime: '约 3 分钟阅读',
-    lead: 'Accruo 尊重不同地区的阅读习惯与视觉偏好，且所有展示层切换都不会改动原始账本分录的币种与数值。',
+    lead: 'Holdify 尊重不同地区的阅读习惯与视觉偏好，且所有展示层切换都不会改动原始账本分录的币种与数值。',
     sections: [
       {
         id: 'primary-secondary-currency',
@@ -195,7 +201,7 @@ export const docsZh: DocPage[] = [
     description: '追踪多币种现金余额、稳定币等价物以及汇率波动带来的收益拆解。',
     updatedAt: '2026 年 11 月更新',
     readingTime: '约 4 分钟阅读',
-    lead: '即使空仓拿着 USD、CAD、EUR 或稳定币，汇率本身也在持续波动。Accruo 单独维护现金账本，并在资产详情页拆解资产本身回报与汇率贡献。',
+    lead: '即使空仓拿着 USD、CAD、EUR 或稳定币，汇率本身也在持续波动。Holdify 单独维护现金账本，并在资产详情页拆解资产本身回报与汇率贡献。',
     sections: [
       {
         id: 'cash-ledger-view',
@@ -208,7 +214,7 @@ export const docsZh: DocPage[] = [
         id: 'historical-fx-rates',
         heading: '成交日历史汇率匹配',
         paragraphs: [
-          '当你用美元以外的计价币种交易资产时，Accruo 会按交易发生时刻匹配历史汇率，把成本基础准确折算成你的主结算币种。',
+          '当你用美元以外的计价币种交易资产时，Holdify 会按交易发生时刻匹配历史汇率，把成本基础准确折算成你的主结算币种。',
         ],
       },
       {
@@ -234,7 +240,7 @@ export const docsZh: DocPage[] = [
     description: '将永续合约、期货盈亏、保证金划转和资金费率与现货成本池完全隔离。',
     updatedAt: '2026 年 11 月更新',
     readingTime: '约 4 分钟阅读',
-    lead: '把杠杆合约的盈亏混入现货持仓，会彻底污染现货的真实平均持仓成本。Accruo 为衍生品提供了严格隔离的子账本。',
+    lead: '把杠杆合约的盈亏混入现货持仓，会彻底污染现货的真实平均持仓成本。Holdify 为衍生品提供了严格隔离的子账本。',
     sections: [
       {
         id: 'why-isolated',
@@ -313,7 +319,7 @@ export const docsZh: DocPage[] = [
     description: '对比加权平均成本法与先进先出法，并查看每笔卖出的精确成本溯源。',
     updatedAt: '2026 年 11 月更新',
     readingTime: '约 5 分钟阅读',
-    lead: '部分卖出同一资产时，究竟卖掉了哪一部分成本？Accruo 严格按完整时间线计算 WACC 与 FIFO，杜绝模糊估算。',
+    lead: '部分卖出同一资产时，究竟卖掉了哪一部分成本？Holdify 严格按完整时间线计算 WACC 与 FIFO，杜绝模糊估算。',
     sections: [
       {
         id: 'wacc-explained',
@@ -368,7 +374,7 @@ export const docsZh: DocPage[] = [
         heading: '为什么公司行动不计入外部资金流',
         paragraphs: [
           '从银行卡往账户转入 1000 美元，净值上涨是因为你追加了本金；而持仓股票派发的 100 美元股息或质押产出的代币，则是原有投资自己赚来的回报。',
-          'Accruo 将分红、利息与质押奖励建模为内生收益（`ExternalFlow = 0`），让时间加权收益率真实反映这笔收入。',
+          'Holdify 将分红、利息与质押奖励建模为内生收益（`ExternalFlow = 0`），让时间加权收益率真实反映这笔收入。',
         ],
       },
       {
@@ -401,7 +407,7 @@ export const docsZh: DocPage[] = [
     description: '理解时间加权收益率、资金加权年化收益率、基准对比与 Portfolio Pulse。',
     updatedAt: '2026 年 11 月更新',
     readingTime: '约 4 分钟阅读',
-    lead: '两个买了同一只标的的人，仅仅因为加仓时机不同，账面赚到的钱也会天差地别。Accruo 同时提供策略视角与资金视角。',
+    lead: '两个买了同一只标的的人，仅仅因为加仓时机不同，账面赚到的钱也会天差地别。Holdify 同时提供策略视角与资金视角。',
     sections: [
       {
         id: 'twr-meaning',
@@ -446,7 +452,7 @@ export const docsZh: DocPage[] = [
         id: 'provider-chain',
         heading: '多资产类型的行情解析链路',
         paragraphs: [
-          'Accruo 按加密资产、股票、ETF 与外汇严格区分命名空间，避免同名代码（例如加密代币与美股代码碰撞）拉错价格。',
+          'Holdify 按加密资产、股票、ETF 与外汇严格区分命名空间，避免同名代码（例如加密代币与美股代码碰撞）拉错价格。',
           '后台定时拉取采用容错策略，单家源异常不会拖垮应用响应。',
         ],
       },
@@ -508,17 +514,33 @@ export const docsZh: DocPage[] = [
   {
     slug: 'csv-imports',
     groupId: 'imports-reconcile',
-    title: 'CSV 导入与字段映射',
-    description: '显式指定日期顺序和小数点格式，先预览影响再安全落库并自动去重。',
-    updatedAt: '2026 年 11 月更新',
-    readingTime: '约 5 分钟阅读',
-    lead: '各家券商和交易所导出的 CSV 格式五花八门。Accruo 采用「先预览、再确认」的两阶段导入，确保每条分录清清楚楚。',
+    title: '竞品一键搬家与 CSV 导入',
+    description: '支持 6 大组合软件与主流券商交易所账单文件头自动识别、暂存预览影响、幂等去重与整批一键回滚。',
+    updatedAt: '2026 年 12 月更新',
+    readingTime: '约 6 分钟阅读',
+    lead: '把多年历史记录从旧软件或券商搬过来，绝不该靠手工重敲。Holdify 原生识别 6 大主流组合软件与多家券商交易所导出文件，采用「先暂存预览、确认再入账」的两阶段流程确保分录分毫不差。',
     sections: [
       {
-        id: 'staged-import-wizard',
-        heading: '两阶段导入预览流程',
+        id: 'native-tracker-migration',
+        heading: '6 大组合与税务软件一键直迁',
         paragraphs: [
-          '在设置或对账导入向导中上传 CSV（上限 5 MB），系统会先解析展示受影响资产、新增条目和预估余额变化，确认无误后再写入账本。',
+          '在「设置 → 数据与备份」拖入 CSV、JSON 或 ZIP 导出包，对账向导会自动扫描文件头与归档目录匹配解析器：',
+        ],
+        bullets: [
+          'Delta（.csv）—— 完整保留现货买卖、换币结算对冲腿、质押收益与跨账户划转。',
+          'Wealthfolio（.csv 或整包 .zip）—— 自动联动归档内的 accounts.csv 还原 TFSA/RRSP/券商分户，保留 DRIP 分红再投资、拆股与预扣税。',
+          'Ghostfolio（整包 .json 或 .csv）—— 自动还原托管分户映射、跳过草稿行，并将 CoinGecko 资产标识归一为标准代号。',
+          'CoinStats（.csv）—— 自动按交易所建户，并将非美元计价的币币买单无损拆分为配对双腿 Swap。',
+          'Yahoo Finance（.csv）—— 原生解析 YYYYMMDD 紧凑日期与负数量卖出，自动跳过无持仓的自选观察行，且绝不用当前市价冒充缺失的历史买入成本。',
+          'Koinly（.csv）—— 直接承接已清洗好的跨所与 DEX 链上总账，继承 Swap 法币公允成本、跨钱包内部转账及链上授权 Gas 费。',
+        ],
+        note: '同时原生支持 IBKR 盈透证券（Activity CSV 与年度 ZIP）、Binance 币安（现货、充提与独立隔离合约流水）及 Newton 账单暂存导入。',
+      },
+      {
+        id: 'staged-import-wizard',
+        heading: '暂存预览与整批一键回滚',
+        paragraphs: [
+          '在多源暂存向导上传账单（上限 15 MiB，通用列映射向导上限 5 MB）后，系统会先展示新增记录、重复去重项及预计持仓与现金变动，确认无误后再写入正式账本。任何已入账批次后续均可一键整批回滚，绝不波及手工记录。',
         ],
       },
       {
@@ -590,7 +612,7 @@ export const docsZh: DocPage[] = [
     description: '接入你自己的 AI 模型密钥，精细控制 10 项数据访问权限并用 Cmd+K 随时呼出。',
     updatedAt: '2026 年 11 月更新',
     readingTime: '约 4 分钟阅读',
-    lead: 'Accruo 内置可选的自备密钥（BYOK）AI 组合助手，基于你的真实持仓与交易回答问题，且每一类数据访问权都由你开关控制。',
+    lead: 'Holdify 内置可选的自备密钥（BYOK）AI 组合助手，基于你的真实持仓与交易回答问题，且每一类数据访问权都由你开关控制。',
     sections: [
       {
         id: 'supported-providers',
@@ -622,7 +644,7 @@ export const docsZh: DocPage[] = [
     description: '随时一键下载完整 JSON 备份或 CSV 流水，并自助彻底注销账号。',
     updatedAt: '2026 年 11 月更新',
     readingTime: '约 3 分钟阅读',
-    lead: '离开 Accruo 从来不需要发邮件求客服审批。你的数据第一天起就随时处于可带走状态。',
+    lead: '离开 Holdify 从来不需要发邮件求客服审批。你的数据第一天起就随时处于可带走状态。',
     sections: [
       {
         id: 'full-json-backup',
@@ -651,7 +673,7 @@ export const docsZh: DocPage[] = [
     slug: 'security-and-auth',
     groupId: 'ownership-security',
     title: '通行密钥、两步验证与安全机制',
-    description: '了解 Accruo 如何通过 WebAuthn Passkey、TOTP 动态口令、恢复码与闲置锁保护账本。',
+    description: '了解 Holdify 如何通过 WebAuthn Passkey、TOTP 动态口令、恢复码与闲置锁保护账本。',
     updatedAt: '2026 年 11 月更新',
     readingTime: '约 4 分钟阅读',
     lead: '个人资产账本应当兼顾高强度身份保护与日常打开的流畅体验。',
@@ -677,16 +699,23 @@ export const docsZh: DocPage[] = [
           '访问令牌仅保存在内存中，配合 HttpOnly 刷新 Cookie、完整登录审计日志以及可选的应用闲置锁，避免离开桌面时信息外泄。',
         ],
       },
+      {
+        id: 'zero-credentials-and-pseudonymity',
+        heading: '零资金凭证与假名化托管建议',
+        paragraphs: [
+          'Holdify 绝不通过 Plaid 连接银行，也不索要券商登录密码或交易所 API 密钥——系统内没有任何可划转外部资金的凭证。使用托管版时，我们官方推荐你用隐私别名邮箱（如 iCloud 隐藏邮件、SimpleLogin）注册，并将托管账户命名为代号，让云端账本与现实身份彻底脱钩。',
+        ],
+      },
     ],
   },
   {
     slug: 'self-hosting-and-faq',
     groupId: 'ownership-security',
     title: '自部署、CLI 与 MCP 工具',
-    description: '在自有服务器按 AGPL-3.0 协议运行 Accruo，并通过命令行或 MCP 安全读写。',
+    description: '在自有服务器按 AGPL-3.0 协议运行 Holdify，并通过命令行或 MCP 安全读写。',
     updatedAt: '2026 年 11 月更新',
     readingTime: '约 4 分钟阅读',
-    lead: 'Accruo 同时支持省心的托管版内测，以及完全跑在自己服务器上的容器化自部署方案。',
+    lead: 'Holdify 同时支持省心的托管版内测，以及完全跑在自己服务器上的容器化自部署方案。',
     sections: [
       {
         id: 'docker-stack',
@@ -697,9 +726,9 @@ export const docsZh: DocPage[] = [
       },
       {
         id: 'cli-and-mcp',
-        heading: '使用 accruo CLI 与 MCP 服务',
+        heading: '使用 holdify CLI 与 MCP 服务',
         paragraphs: [
-          '配套命令行工具 `accruo` 可在终端查询持仓与导出数据，`accruo mcp` 则把只读分析与两步确认写入流程开放给本地 AI 助手。',
+          '配套命令行工具 `holdify` 可在终端查询持仓与导出数据，`holdify mcp` 则把只读分析与两步确认写入流程开放给本地 AI 助手。',
         ],
         note: 'MCP 写入操作强制实行服务端签发的 confirmation_token 预览再确认机制，绝不单步静默改数。',
       },

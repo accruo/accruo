@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: depends on DocGroupMeta and DocPage contracts from ./docs-types
+ * [OUTPUT]: exports English Help Center navigation groups (`docGroupsEn`) and article corpus (`docsEn`)
+ * [POS]: English documentation data source in landing/src/data/ paired 1:1 with docs-zh.ts
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import type { DocGroupMeta, DocPage } from './docs-types';
 
 export const docGroupsEn: DocGroupMeta[] = [
@@ -12,18 +18,18 @@ export const docsEn: DocPage[] = [
   {
     slug: 'getting-started',
     groupId: 'getting-started',
-    title: 'Getting Started with Accruo',
-    description: 'How Accruo models portfolios around an immutable transaction ledger and what to set up first.',
+    title: 'Getting Started with Holdify',
+    description: 'How Holdify models portfolios around an immutable transaction ledger and what to set up first.',
     updatedAt: 'Updated Nov 2026',
     readingTime: '4 min read',
-    lead: 'Accruo is a portfolio tracker built for people who care where every cost-basis number comes from. Instead of editing holdings balances by hand, you record transactions and Accruo derives your positions, cost basis, and returns from the ledger.',
+    lead: 'Holdify is a portfolio tracker built for people who care where every cost-basis number comes from. Instead of editing holdings balances by hand, you record transactions and Holdify derives your positions, cost basis, and returns from the ledger.',
     sections: [
       {
         id: 'how-accruo-thinks',
         heading: 'How the ledger model works',
         paragraphs: [
           'Every balance you see in Overview or Holdings is computed directly from raw transactions. There is no hidden balance column that can drift out of sync with your trade history.',
-          'When you add a buy, sell, deposit, transfer, or dividend, Accruo replays your history in chronological order so realized gains, unrealized P/L, and historical charts always agree.',
+          'When you add a buy, sell, deposit, transfer, or dividend, Holdify replays your history in chronological order so realized gains, unrealized P/L, and historical charts always agree.',
         ],
         bullets: [
           'Transactions are append-only facts: buys, sells, transfers, cash flows, and corporate actions.',
@@ -72,7 +78,7 @@ export const docsEn: DocPage[] = [
     description: 'Organize holdings by investment bucket while keeping track of which broker or wallet holds each unit.',
     updatedAt: 'Updated Nov 2026',
     readingTime: '4 min read',
-    lead: 'Accruo separates logical portfolios (why you hold assets) from custody accounts (where assets physically live). Keeping those two dimensions distinct prevents double-counting when you move funds between venues.',
+    lead: 'Holdify separates logical portfolios (why you hold assets) from custody accounts (where assets physically live). Keeping those two dimensions distinct prevents double-counting when you move funds between venues.',
     sections: [
       {
         id: 'portfolios-vs-accounts',
@@ -114,7 +120,7 @@ export const docsEn: DocPage[] = [
     description: 'Configure primary/secondary display currencies, market color conventions, fonts, and EN/ZH localization.',
     updatedAt: 'Updated Nov 2026',
     readingTime: '3 min read',
-    lead: 'Accruo respects regional market conventions and personal readability preferences without mutating your underlying ledger currency.',
+    lead: 'Holdify respects regional market conventions and personal readability preferences without mutating your underlying ledger currency.',
     sections: [
       {
         id: 'primary-secondary-currency',
@@ -183,7 +189,7 @@ export const docsEn: DocPage[] = [
         id: 'opening-balances',
         heading: 'Using Opening Balance when history is partial',
         paragraphs: [
-          'If old exchange records are lost, an Opening Balance entry anchors starting units and known cost at a cutover date. When original acquisition cost is unknown, leave it undisclosed so Accruo flags unknown-cost units explicitly.',
+          'If old exchange records are lost, an Opening Balance entry anchors starting units and known cost at a cutover date. When original acquisition cost is unknown, leave it undisclosed so Holdify flags unknown-cost units explicitly.',
         ],
       },
     ],
@@ -195,7 +201,7 @@ export const docsEn: DocPage[] = [
     description: 'Track multi-currency cash, stablecoin equivalents, and foreign exchange profit or loss.',
     updatedAt: 'Updated Nov 2026',
     readingTime: '4 min read',
-    lead: 'Holding cash across USD, CAD, EUR, or stablecoins introduces FX movement even when you are not buying stocks or crypto. Accruo tracks cash balances separately and decomposes FX impact cleanly.',
+    lead: 'Holding cash across USD, CAD, EUR, or stablecoins introduces FX movement even when you are not buying stocks or crypto. Holdify tracks cash balances separately and decomposes FX impact cleanly.',
     sections: [
       {
         id: 'cash-ledger-view',
@@ -208,7 +214,7 @@ export const docsEn: DocPage[] = [
         id: 'historical-fx-rates',
         heading: 'Historical trade-date FX rates',
         paragraphs: [
-          'When you trade an asset priced in EUR while reporting in USD, Accruo pairs the trade timestamp with historical FX rates so your cost basis in reporting currency reflects what you actually paid at that moment.',
+          'When you trade an asset priced in EUR while reporting in USD, Holdify pairs the trade timestamp with historical FX rates so your cost basis in reporting currency reflects what you actually paid at that moment.',
         ],
       },
       {
@@ -234,7 +240,7 @@ export const docsEn: DocPage[] = [
     description: 'Keep perpetuals, futures, margin transfers, and funding fees separate from spot cost pools.',
     updatedAt: 'Updated Nov 2026',
     readingTime: '4 min read',
-    lead: 'Mixing leveraged futures P/L into spot coin holdings corrupts spot average buy prices. Accruo isolates derivatives into a dedicated sub-ledger.',
+    lead: 'Mixing leveraged futures P/L into spot coin holdings corrupts spot average buy prices. Holdify isolates derivatives into a dedicated sub-ledger.',
     sections: [
       {
         id: 'why-isolated',
@@ -313,7 +319,7 @@ export const docsEn: DocPage[] = [
     description: 'Compare Weighted Average Cost and First-In First-Out accounting and inspect per-lot provenance.',
     updatedAt: 'Updated Nov 2026',
     readingTime: '5 min read',
-    lead: 'Your realized gain on a partial sale depends on which units you are considered to have sold. Accruo calculates both WACC and FIFO deterministically from your full transaction timeline.',
+    lead: 'Your realized gain on a partial sale depends on which units you are considered to have sold. Holdify calculates both WACC and FIFO deterministically from your full transaction timeline.',
     sections: [
       {
         id: 'wacc-explained',
@@ -349,7 +355,7 @@ export const docsEn: DocPage[] = [
         id: 'unknown-cost-disclosure',
         heading: 'When original cost is missing',
         paragraphs: [
-          'If units arrived without a recorded acquisition cost (for instance from an incomplete exchange export), Accruo flags the unknown-cost slice explicitly instead of assuming zero cost and inflating gains.',
+          'If units arrived without a recorded acquisition cost (for instance from an incomplete exchange export), Holdify flags the unknown-cost slice explicitly instead of assuming zero cost and inflating gains.',
         ],
       },
     ],
@@ -368,7 +374,7 @@ export const docsEn: DocPage[] = [
         heading: 'Why corporate actions have zero external flow',
         paragraphs: [
           'If you deposit $1,000 from your bank, your portfolio grows because you added cash—not because your investments outperformed. By contrast, a $100 dividend or staking reward was earned by the assets you already held.',
-          'Accruo treats dividends, interest, and staking as endogenous income (`ExternalFlow = 0`) so Time-Weighted Return credits those earnings properly.',
+          'Holdify treats dividends, interest, and staking as endogenous income (`ExternalFlow = 0`) so Time-Weighted Return credits those earnings properly.',
         ],
       },
       {
@@ -401,7 +407,7 @@ export const docsEn: DocPage[] = [
     description: 'Understand Time-Weighted Return, money-weighted XIRR, benchmarks, and Portfolio Pulse.',
     updatedAt: 'Updated Nov 2026',
     readingTime: '4 min read',
-    lead: 'Two investors holding the exact same stock can experience different dollar returns depending on when they added cash. Accruo gives you both perspectives.',
+    lead: 'Two investors holding the exact same stock can experience different dollar returns depending on when they added cash. Holdify gives you both perspectives.',
     sections: [
       {
         id: 'twr-meaning',
@@ -446,7 +452,7 @@ export const docsEn: DocPage[] = [
         id: 'provider-chain',
         heading: 'How market quotes are resolved',
         paragraphs: [
-          'Accruo maintains distinct asset types (crypto, stock, ETF, forex) so ticker collisions—such as a crypto ticker matching an unrelated equity symbol—do not corrupt valuations.',
+          'Holdify maintains distinct asset types (crypto, stock, ETF, forex) so ticker collisions—such as a crypto ticker matching an unrelated equity symbol—do not corrupt valuations.',
           'Quotes refresh on background schedules and fail softly without blocking the UI.',
         ],
       },
@@ -454,7 +460,7 @@ export const docsEn: DocPage[] = [
         id: 'unpriced-handling',
         heading: 'How unpriced positions are handled',
         paragraphs: [
-          'When an open position has no reliable market price, Accruo renders a clean dash (`—`) for worth and unrealized P/L and excludes it from priced-position P/L totals, displaying an explicit unpriced-count notice instead of pretending the asset is worth zero.',
+          'When an open position has no reliable market price, Holdify renders a clean dash (`—`) for worth and unrealized P/L and excludes it from priced-position P/L totals, displaying an explicit unpriced-count notice instead of pretending the asset is worth zero.',
         ],
       },
       {
@@ -508,17 +514,33 @@ export const docsEn: DocPage[] = [
   {
     slug: 'csv-imports',
     groupId: 'imports-reconcile',
-    title: 'Importing CSVs & Column Mapping',
-    description: 'Stage brokerage and exchange CSV exports with explicit date order, decimal rules, and deduplication.',
-    updatedAt: 'Updated Nov 2026',
-    readingTime: '5 min read',
-    lead: 'Getting multi-year transaction history out of exchanges and brokers is messy. Accruo uses a staged preview workflow so you verify every row before committing anything to your ledger.',
+    title: 'One-Step Migration & CSV Imports',
+    description: 'Migrate directly from six portfolio trackers or stage broker and exchange statements with preview, dedup, and 1-click batch revert.',
+    updatedAt: 'Updated Dec 2026',
+    readingTime: '6 min read',
+    lead: 'Moving multi-year history from another portfolio app, broker, or exchange should not require re-typing trades. Holdify auto-detects native export files from six trackers and major venues, staging every row for balance-impact preview before touching your ledger.',
     sections: [
       {
-        id: 'staged-import-wizard',
-        heading: 'How staged CSV imports work',
+        id: 'native-tracker-migration',
+        heading: 'Direct migration from 6 portfolio & tax trackers',
         paragraphs: [
-          'Upload a CSV (up to 5 MB) in Settings or the Reconcile Import Wizard. Accruo previews parsed rows, flags ambiguities, and shows projected balance deltas before writing a single ledger row.',
+          'Drop a CSV, JSON, or ZIP export into Settings -> Data. The import wizard inspects file headers (and ZIP directories) to select the right parser automatically:',
+        ],
+        bullets: [
+          'Delta (.csv) — spot buys/sells, quote-settlement counter-legs, staking rewards, and transfers.',
+          'Wealthfolio (.csv or full .zip export) — restores TFSA/RRSP/brokerage accounts from accounts.csv alongside DRIP, splits, cash flows, and withholding taxes.',
+          'Ghostfolio (.json backup or .csv) — preserves custody account mappings, filters drafts, and normalizes CoinGecko slugs to canonical tickers.',
+          'CoinStats (.csv) — maps exchange custody accounts and splits non-USD crypto pairs into paired dual-leg swaps.',
+          'Yahoo Finance (.csv) — parses YYYYMMDD trade dates and negative-quantity sells while skipping watchlist-only rows without fabricating cost basis from current prices.',
+          'Koinly (.csv) — ingests cleaned CEX + DEX histories, inheriting fair-market-value swap cost basis, cross-wallet internal transfers, and gas-only approval fees.',
+        ],
+        note: 'Direct broker and exchange statements from IBKR (Activity CSV & Annual ZIP), Binance (Spot, Deposits, Withdrawals, and isolated Futures), and Newton are natively staged as well.',
+      },
+      {
+        id: 'staged-import-wizard',
+        heading: 'How staged preview and 1-click revert work',
+        paragraphs: [
+          'Upload a statement (up to 15 MiB in the staged wizard, or 5 MB in the custom column mapper). Holdify previews parsed rows, flags duplicates or ambiguities, and displays projected position and cash deltas before writing a single ledger row. Any committed batch can be reverted cleanly later without affecting manual entries.',
         ],
       },
       {
@@ -557,7 +579,7 @@ export const docsEn: DocPage[] = [
         id: 'balance-checkpoints',
         heading: 'Recording balance checkpoints',
         paragraphs: [
-          'Enter a real-world balance snapshot from a broker statement or wallet explorer on the Checkpoints tab. Accruo compares that ground-truth checkpoint against your computed custody balance as of the same timestamp.',
+          'Enter a real-world balance snapshot from a broker statement or wallet explorer on the Checkpoints tab. Holdify compares that ground-truth checkpoint against your computed custody balance as of the same timestamp.',
         ],
       },
       {
@@ -590,7 +612,7 @@ export const docsEn: DocPage[] = [
     description: 'Connect your own AI provider keys, control granular data flags, and ask questions via Cmd+K.',
     updatedAt: 'Updated Nov 2026',
     readingTime: '4 min read',
-    lead: 'Accruo includes an optional bring-your-own-key AI assistant workspace that answers questions grounded in your actual holdings and transactions—under permissions you control.',
+    lead: 'Holdify includes an optional bring-your-own-key AI assistant workspace that answers questions grounded in your actual holdings and transactions—under permissions you control.',
     sections: [
       {
         id: 'supported-providers',
@@ -622,7 +644,7 @@ export const docsEn: DocPage[] = [
     description: 'Download full JSON backups or transaction CSVs in one click and close your account without friction.',
     updatedAt: 'Updated Nov 2026',
     readingTime: '3 min read',
-    lead: 'Leaving Accruo never requires filing a support ticket or explaining why. Your ledger belongs to you from day one.',
+    lead: 'Leaving Holdify never requires filing a support ticket or explaining why. Your ledger belongs to you from day one.',
     sections: [
       {
         id: 'full-json-backup',
@@ -651,7 +673,7 @@ export const docsEn: DocPage[] = [
     slug: 'security-and-auth',
     groupId: 'ownership-security',
     title: 'Passkeys, 2FA & Account Security',
-    description: 'How Accruo protects sessions with WebAuthn passkeys, TOTP 2FA, recovery codes, and idle locks.',
+    description: 'How Holdify protects sessions with WebAuthn passkeys, TOTP 2FA, recovery codes, and idle locks.',
     updatedAt: 'Updated Nov 2026',
     readingTime: '4 min read',
     lead: 'Financial ledgers deserve strong authentication defaults without getting in your way every time you open a tab.',
@@ -677,16 +699,23 @@ export const docsEn: DocPage[] = [
           'Access tokens stay in memory rather than exposed in readable storage, paired with HTTP-only refresh cookies, login security logs, and an optional screen idle lock.',
         ],
       },
+      {
+        id: 'zero-credentials-and-pseudonymity',
+        heading: 'Zero financial credentials & pseudonymous use',
+        paragraphs: [
+          'Holdify never connects to banks via Plaid or Yodlee and never asks for brokerage passwords or exchange API keys — nothing stored in the app can move your funds. On the hosted edition, we encourage registering with a privacy email alias (iCloud Hide My Email, SimpleLogin) and naming custody accounts with nicknames so your ledger stays unlinked from your real-world identity.',
+        ],
+      },
     ],
   },
   {
     slug: 'self-hosting-and-faq',
     groupId: 'ownership-security',
     title: 'Self-Hosting, CLI & MCP Server',
-    description: 'Run Accruo on your own server under AGPL-3.0 and interact safely via the CLI or MCP tools.',
+    description: 'Run Holdify on your own server under AGPL-3.0 and interact safely via the CLI or MCP tools.',
     updatedAt: 'Updated Nov 2026',
     readingTime: '4 min read',
-    lead: 'Accruo is designed both for managed beta convenience and full self-hosting on your own infrastructure.',
+    lead: 'Holdify is designed both for managed beta convenience and full self-hosting on your own infrastructure.',
     sections: [
       {
         id: 'docker-stack',
@@ -697,9 +726,9 @@ export const docsEn: DocPage[] = [
       },
       {
         id: 'cli-and-mcp',
-        heading: 'Using the accruo CLI and MCP server',
+        heading: 'Using the holdify CLI and MCP server',
         paragraphs: [
-          'The companion `accruo` CLI lets you query holdings and export data from your terminal, while `accruo mcp` exposes read-only and two-step confirmed ledger workflows to AI agents.',
+          'The companion `holdify` CLI lets you query holdings and export data from your terminal, while `holdify mcp` exposes read-only and two-step confirmed ledger workflows to AI agents.',
         ],
         note: 'Write operations via MCP always require a server-issued confirmation token before mutating data.',
       },

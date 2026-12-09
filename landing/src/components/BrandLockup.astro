@@ -1,7 +1,7 @@
 ---
 /**
  * [INPUT]: composes BrandMark and display typography tokens (--font-display, --t1)
- * [OUTPUT]: renders canonical E2 medallion + tracked uppercase ACCRUO brand lockup
+ * [OUTPUT]: renders canonical Holdify F6 Bare + tracked uppercase HOLDIFY brand lockup
  * [POS]: shared brand header lockup used across HomePage, NotFoundPage, and DocsLayout
  */
 import BrandMark from './BrandMark.astro';
@@ -11,7 +11,7 @@ interface Props {
   label?: string;
 }
 
-const { size = 32, label = 'Accruo' } = Astro.props;
+const { size = 32, label = 'Holdify' } = Astro.props;
 ---
 
 <span class="brand-lockup">

@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://accruo.dev',
+  site: 'https://holdify.app',
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'zh'],

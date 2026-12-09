@@ -1,9 +1,15 @@
+/**
+ * [INPUT]: standalone bilingual copy catalog for English (`en`) and Simplified Chinese (`zh`)
+ * [OUTPUT]: exports `Locale` type and `strings` dictionary for home page, 6-tracker migration matrix, hosted trust disclosure, waitlist, and 404 route
+ * [POS]: canonical landing-page copy source in landing/src/i18n/
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 export type Locale = 'en' | 'zh';
 
 export const strings = {
   en: {
-    title: 'Accruo — Your holdings belong to you, not your broker.',
-    description: 'Accruo is a portfolio tracker for crypto and stocks. Your complete data is always one download away. Request an invite to the hosted beta.',
+    title: 'Holdify — Your holdings belong to you, not your broker.',
+    description: 'Holdify is a portfolio tracker for crypto and stocks. Your complete data is always one download away. Request an invite to the hosted beta.',
     langSwitch: { label: '中文', href: '/zh' },
     nav: { docs: 'Docs', docsHref: '/docs/', signIn: 'Sign in' },
     hero: {
@@ -30,16 +36,34 @@ export const strings = {
       },
     ],
     pointsShotCaption: '↳ Holdings — WACC/FIFO cost basis, computed per asset',
+    migration: {
+      caption: 'SWITCHING',
+      title: 'Bring years of history in one upload',
+      body: 'No re-typing five years of trades. Drop an export from six popular portfolio trackers or your broker and exchange statements: the import wizard auto-detects the format from file headers, previews projected position and cash deltas, deduplicates overlaps, and lets you revert any committed batch in one click.',
+      cta: 'Read the import & reconciliation guide',
+      appsHeading: '6 PORTFOLIO & TAX TRACKERS · AUTO-DETECTED',
+      apps: [
+        ['Delta', '.csv', 'Spot trades, quote settlements, staking & transfers'],
+        ['Wealthfolio', '.csv · .zip', 'Full archive with TFSA/RRSP account mapping, DRIP & withholding tax'],
+        ['Ghostfolio', '.json · .csv', 'Full backup with custody accounts, CoinGecko slugs & dividends'],
+        ['CoinStats', '.csv', 'Exchange accounts & crypto-quoted pairs split into dual-leg swaps'],
+        ['Yahoo Finance', '.csv', 'YYYYMMDD lots, negative-qty sells & automatic watchlist filtering'],
+        ['Koinly', '.csv', 'Cleaned CEX + DEX ledger, fair-market-value swaps & network gas fees'],
+      ],
+      venuesLabel: 'DIRECT VENUES',
+      venuesBody: 'IBKR (Activity CSV & Annual ZIP) · Binance (Spot, Funding & Isolated Futures) · Newton · Read-only BTC / EVM / Solana watch wallets · Custom CSV column mapper',
+    },
     hosted: {
       caption: 'THE HOSTED BETA',
-      title: 'What we store, and how you leave',
-      body: 'The hosted beta runs on our servers, which means your ledger lives in our database. We are not going to dress that up. What we can put in writing is the exit: your complete data is one download away, at any time, and you close your own account. If running it yourself is the only arrangement you would accept, that is what the source release is for.',
+      title: 'Zero bank credentials, pseudonymous by design, and an open exit',
+      body: 'We compute your ledger without ever connecting to your financial accounts, and we do not need your real-world identity. Because the server calculates WACC/FIFO cost pools, TWR/XIRR returns, and daily snapshots across devices, the hosted edition is not end-to-end encrypted — we will never use misleading “zero-knowledge” claims to dress that up. If local hardware is the only boundary you accept, that is what the AGPL-3.0 self-hosted release is built for.',
       entryWord: 'hosted',
       entryMeta: 'what this actually means',
       entryLines: [
-        ['stored', 'your transactions, portfolios and watchlist; your email and a bcrypt hash of your password'],
-        ['access', 'whoever runs the service technically can — that is what hosting is, not an exception we made'],
-        ['leaving', 'full JSON backup and transaction CSV, self-serve; account deletion, self-serve'],
+        ['credentials', 'zero — no Plaid bank links, no brokerage passwords, no exchange API keys'],
+        ['identity', 'privacy email aliases (iCloud, SimpleLogin), passkeys, and account nicknames welcome'],
+        ['boundary', 'server computes cost basis & returns over TLS (not E2EE); admin tools have no portfolio view'],
+        ['leaving', '1-click full JSON backup & CSV export; self-serve permanent account deletion'],
       ],
     },
     waitlist: {
@@ -58,21 +82,21 @@ export const strings = {
       privacy: 'Privacy',
       terms: 'Terms',
       github: 'GitHub',
-      etymology: 'accruō — Latin, first person: “I accrue.”',
+      etymology: 'Hold what you own.',
     },
     notFound: {
-      title: 'Page not found — Accruo',
+      title: 'Page not found — Holdify',
       description: "This page doesn't exist.",
       eyebrow: 'Ledger · Entry not found',
       code: '404',
       message: "This entry doesn't exist in the ledger.",
       sub: "The page you're looking for has no record. Head back and we'll balance the books.",
-      cta: 'Back to Accruo',
+      cta: 'Back to Holdify',
     },
   },
   zh: {
-    title: 'Accruo — 你的持仓数据，只属于你，不属于券商。',
-    description: 'Accruo 是一个加密货币与股票投资组合追踪工具。你的完整数据随时可以整包下载。欢迎申请托管版内测。',
+    title: 'Holdify — 你的持仓数据，只属于你，不属于券商。',
+    description: 'Holdify 是一个加密货币与股票投资组合追踪工具。你的完整数据随时可以整包下载。欢迎申请托管版内测。',
     langSwitch: { label: 'EN', href: '/' },
     nav: { docs: '文档', docsHref: '/zh/docs/', signIn: '登录' },
     hero: {
@@ -99,16 +123,34 @@ export const strings = {
       },
     ],
     pointsShotCaption: '↳ 持仓视图 —— 按资产计算的 WACC/FIFO 成本核算',
+    migration: {
+      caption: '无损迁入',
+      title: '几年的历史老账，一次上传原样搬家',
+      body: '不用把五年的交易重新手敲一遍。直接拖入 6 大主流组合软件或券商交易所账单，对账向导会通过文件头自动匹配解析器，先在暂存区预览持仓与现金变动、自动幂等去重，确认后再写入账本；任何已入账批次均可随时一键整批回滚。',
+      cta: '查看导入与对账指南',
+      appsHeading: '6 大组合与税务软件直迁 · 文件头自动识别',
+      apps: [
+        ['Delta', '.csv', '现货买卖、换币结算对冲腿、质押奖励与跨所划转'],
+        ['Wealthfolio', '.csv · .zip', '支持整包归档，自动还原 TFSA/RRSP 分户、DRIP 再投资与预扣税'],
+        ['Ghostfolio', '.json · .csv', '支持整包 JSON 备份、托管分户映射与 CoinGecko 代码归一'],
+        ['CoinStats', '.csv', '自动拆解交易所分户，币币交易对无损转换为配对双腿 Swap'],
+        ['Yahoo Finance', '.csv', '兼容 YYYYMMDD 批次与负数量卖出，自动过滤纯自选观察行'],
+        ['Koinly', '.csv', '直接承接已洗净的跨所与 DEX 链上总账、Swap 公允成本及链上 Gas'],
+      ],
+      venuesLabel: '直连账单与链上',
+      venuesBody: 'IBKR 盈透（Activity CSV / 年度 ZIP）· Binance 币安（现货 / 充提 / 隔离合约）· Newton · BTC / EVM / Solana 只读观察钱包 · 通用 CSV 字段映射',
+    },
     hosted: {
       caption: '关于托管版',
-      title: '我们存什么，以及你怎么随时离开',
-      body: '托管版跑在我们的服务器上，这意味着你的账本存在我们的数据库里。这件事我们不打算粉饰。能写进白纸黑字的是出口：你的完整数据随时可以一次下载带走，账号由你自己注销。如果你唯一能接受的安排是自己跑一套，那正是源码开放要解决的问题。',
+      title: '零资金凭证，鼓励套马甲隐身，随时一键带走',
+      body: '我们只替你算账：绝不连接银行或索要交易所密钥，也不需要知道现实中的你是谁。为了在服务端实时计算 WACC/FIFO 成本池、跨币种 TWR/XIRR 收益率与每日净值快照，托管版目前不是端到端加密（E2EE）——我们绝不用虚假的「零知识」话术粉饰这一点。如果你的安全边界要求数据只留在自家硬盘上，那正是即将开放的 AGPL-3.0 自部署版存在的意义。',
       entryWord: '托管版',
-      entryMeta: '这到底意味着什么',
+      entryMeta: '白纸黑字的真实边界',
       entryLines: [
-        ['存什么', '你录入的交易、组合与关注列表；你的邮箱，以及密码的 bcrypt 哈希'],
-        ['谁能看到', '运行服务的人在技术上能——这是托管的定义，不是我们开的例外'],
-        ['怎么走', '完整 JSON 备份与交易 CSV，自助下载；账号注销，自助完成'],
+        ['资金凭证', '零——不接 Plaid 银行账密，不索要券商密码或交易所 API 密钥'],
+        ['身份脱钩', '支持并推荐使用隐私别名邮箱（iCloud、SimpleLogin）、通行密钥与账户代号'],
+        ['技术边界', '服务端基于 TLS 传输计算成本与收益（非 E2EE）；管理后台无持仓查看接口'],
+        ['随时离开', '一键自助导出完整 JSON 备份与交易 CSV；账号随时自助永久注销'],
       ],
     },
     waitlist: {
@@ -127,16 +169,16 @@ export const strings = {
       privacy: '隐私政策',
       terms: '服务条款',
       github: 'GitHub',
-      etymology: 'accruō —— 拉丁语第一人称：「我累积」。',
+      etymology: '掌握你真正拥有的每一笔资产。',
     },
     notFound: {
-      title: '页面不存在 — Accruo',
+      title: '页面不存在 — Holdify',
       description: '这个页面不存在。',
       eyebrow: '账本 · 无此分录',
       code: '404',
       message: '账本里没有这条分录。',
       sub: '你访问的页面不存在，返回首页继续记你的账。',
-      cta: '返回 Accruo',
+      cta: '返回 Holdify',
     },
   },
 } as const satisfies Record<Locale, unknown>;

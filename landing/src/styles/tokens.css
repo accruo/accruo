@@ -55,6 +55,21 @@
   --brand-wing-occ: #0b0907;
   --brand-wing-hi-l: rgba(255, 255, 255, 0.52);
   --brand-wing-hi-r: rgba(255, 249, 235, 0.42);
+
+  /* Holdify Books Route A Forest Emerald tokens (Warm Dark) */
+  --books-acc: #41b88c;
+  --books-badge-fg: #54c99d;
+  --books-badge-bg: rgba(65, 184, 140, 0.14);
+  --books-badge-border: rgba(65, 184, 140, 0.3);
+  --brand-books-pri-0: #ffffff;
+  --brand-books-pri-1: #edf2ef;
+  --brand-books-pri-2: #c2cec8;
+  --brand-books-acc-0: #95ebcb;
+  --brand-books-acc-1: #41b88c;
+  --brand-books-acc-2: #1b6e50;
+  --brand-books-occ: #07120d;
+  --brand-books-hi-l: rgba(255, 255, 255, 0.52);
+  --brand-books-hi-r: rgba(255, 249, 235, 0.4);
 }
 
 html.light {
@@ -86,6 +101,21 @@ html.light {
   --brand-wing-occ: #2e200a;
   --brand-wing-hi-l: rgba(255, 255, 255, 0.24);
   --brand-wing-hi-r: rgba(255, 249, 235, 0.34);
+
+  /* Holdify Books Route A Forest Emerald tokens (Warm Paper Light) */
+  --books-acc: #1f7a58;
+  --books-badge-fg: #1f7a58;
+  --books-badge-bg: rgba(47, 158, 117, 0.12);
+  --books-badge-border: rgba(31, 122, 88, 0.28);
+  --brand-books-pri-0: #27332d;
+  --brand-books-pri-1: #151d19;
+  --brand-books-pri-2: #0c120f;
+  --brand-books-acc-0: #7adbb5;
+  --brand-books-acc-1: #2f9e75;
+  --brand-books-acc-2: #176146;
+  --brand-books-occ: #0d291e;
+  --brand-books-hi-l: rgba(255, 255, 255, 0.22);
+  --brand-books-hi-r: rgba(255, 249, 235, 0.32);
 }
 
 /* ── Base Reset & Progressive Surface Polish ────────────────────────────── */
@@ -190,8 +220,6 @@ html.light .theme-icon-moon {
 .brand-mark {
   display: block;
   flex-shrink: 0;
-  border-radius: 9999px;
-  corner-shape: round;
 }
 
 .brand-wordmark {
@@ -202,5 +230,22 @@ html.light .theme-icon-moon {
   text-transform: uppercase;
   color: var(--t1);
   line-height: 1;
+  white-space: nowrap;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 5px;
+  color: var(--books-badge-fg);
+  background: var(--books-badge-bg);
+  border: 1px solid var(--books-badge-border);
   white-space: nowrap;
 }

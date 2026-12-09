@@ -46,6 +46,7 @@ const year = new Date().getFullYear();
             </a>
 
             <div class="docs-header-actions">
+              <a class="nav-link" href={lang === 'zh' ? '/zh/books/' : '/books/'}>Books</a>
               <a class="nav-link" href={docHref(lang, 'getting-started')}>{ui.navDocs}</a>
               <a class="signin" href="https://web.holdify.app/login">{ui.navSignIn}</a>
               <a class="lang-switch" href={langSwitchHref}>{ui.langSwitchLabel}</a>
@@ -249,6 +250,8 @@ const year = new Date().getFullYear();
       <span class="etym">{ui.footerEtymology}</span>
       <span aria-hidden="true">·</span>
       <a href={ui.homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">·</span>
+      <a href={lang === 'zh' ? '/zh/books/' : '/books/'}>Holdify Books</a>
       <span aria-hidden="true">·</span>
       <a href="https://web.holdify.app/privacy">{ui.footerPrivacy}</a>
       <span aria-hidden="true">·</span>

@@ -1,16 +1,18 @@
 ---
 /**
- * [INPUT]: consumes semantic Holdify wing CSS variables (--brand-wing-*) defined in tokens.css
- * [OUTPUT]: renders canonical Holdify F6 (Sculpted Wing Hold) bare editorial SVG mark with zero outer halo and clipped internal contact shadow
+ * [INPUT]: consumes semantic Holdify (--brand-wing-*) or Holdify Books (--brand-books-*) CSS variables defined in tokens.css
+ * [OUTPUT]: renders canonical Holdify F6 (Sculpted Wing Hold) bare editorial SVG mark in gold (holdify) or forest emerald (books)
  * [POS]: shared vector emblem component in landing/src/components
  */
 interface Props {
   size?: number;
+  variant?: 'holdify' | 'books';
   class?: string;
 }
 
-const { size = 32, class: className } = Astro.props;
-const uid = `f6-${Math.random().toString(36).slice(2, 8)}`;
+const { size = 32, variant = 'holdify', class: className } = Astro.props;
+const uid = `${variant === 'books' ? 'hb' : 'f6'}-${Math.random().toString(36).slice(2, 8)}`;
+const pfx = variant === 'books' ? '--brand-books' : '--brand-wing';
 const wingR =
   'M96 34 C99 66 80 96 48 96 C40 96 37 87 43 82 C62 72 72 56 76 34 C78 24 94 24 96 34 Z';
 const wingL =
@@ -27,14 +29,14 @@ const wingL =
 >
   <defs>
     <linearGradient id={`acc-${uid}`} x1="0.18" y1="0.02" x2="0.82" y2="0.98">
-      <stop offset="0%" stop-color="var(--brand-wing-acc-0)" />
-      <stop offset="52%" stop-color="var(--brand-wing-acc-1)" />
-      <stop offset="100%" stop-color="var(--brand-wing-acc-2)" />
+      <stop offset="0%" stop-color={`var(${pfx}-acc-0)`} />
+      <stop offset="52%" stop-color={`var(${pfx}-acc-1)`} />
+      <stop offset="100%" stop-color={`var(${pfx}-acc-2)`} />
     </linearGradient>
     <linearGradient id={`pri-${uid}`} x1="0.12" y1="0.02" x2="0.88" y2="0.98">
-      <stop offset="0%" stop-color="var(--brand-wing-pri-0)" />
-      <stop offset="56%" stop-color="var(--brand-wing-pri-1)" />
-      <stop offset="100%" stop-color="var(--brand-wing-pri-2)" />
+      <stop offset="0%" stop-color={`var(${pfx}-pri-0)`} />
+      <stop offset="56%" stop-color={`var(${pfx}-pri-1)`} />
+      <stop offset="100%" stop-color={`var(${pfx}-pri-2)`} />
     </linearGradient>
     <clipPath id={`clipr-${uid}`}>
       <path d={wingR} />
@@ -47,7 +49,7 @@ const wingL =
     <path d={wingR} fill={`url(#acc-${uid})`} />
     <path
       d="M92 36 C92 56 82 74 66 84"
-      stroke="var(--brand-wing-hi-r)"
+      stroke={`var(${pfx}-hi-r)`}
       stroke-width="1.35"
       stroke-linecap="round"
       fill="none"
@@ -56,7 +58,7 @@ const wingL =
       <path
         d={wingL}
         transform="translate(3.5, 2.5)"
-        fill="var(--brand-wing-occ)"
+        fill={`var(${pfx}-occ)`}
         fill-opacity="0.36"
         filter={`url(#occ-${uid})`}
       />
@@ -64,7 +66,7 @@ const wingL =
     <path d={wingL} fill={`url(#pri-${uid})`} />
     <path
       d="M28 36 C28 62 44 86 70 91"
-      stroke="var(--brand-wing-hi-l)"
+      stroke={`var(${pfx}-hi-l)`}
       stroke-width="1.5"
       stroke-linecap="round"
       fill="none"

@@ -1,0 +1,158 @@
+---
+/**
+ * [INPUT]: depends on Layout, BrandLockup, ThemeToggle, WaitlistForm, and localized booksStrings
+ * [OUTPUT]: renders bilingual Holdify Books family preview page (/books/ and /zh/books/)
+ * [POS]: Holdify Books companion product page in landing/src/components/
+ */
+import Layout from '../layouts/Layout.astro';
+import BrandLockup from './BrandLockup.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import WaitlistForm from './WaitlistForm.astro';
+import { booksStrings } from '../i18n/books';
+import type { Locale } from '../i18n/strings';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = booksStrings[lang];
+const year = new Date().getFullYear();
+---
+
+<Layout
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  enPath="/books/"
+  zhPath="/zh/books/"
+>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href={t.nav.booksHref}>
+        <BrandLockup size={32} variant="books" />
+      </a>
+      <div class="topbar-right">
+        <a class="nav-link" href={t.nav.portfolioHref}>{t.nav.portfolio}</a>
+        <a class="nav-link nav-link-active" href={t.nav.booksHref} aria-current="page">
+          {t.nav.books}
+        </a>
+        <a class="nav-link" href={t.nav.docsHref}>{t.nav.docs}</a>
+        <a class="signin" href="https://web.holdify.app/login">{t.nav.signIn}</a>
+        <a class="lang-switch" href={t.langSwitch.href}>{t.langSwitch.label}</a>
+        <ThemeToggle lang={lang} />
+      </div>
+    </div>
+
+    <div class="hero books-hero">
+      <div>
+        <div class="books-eyebrow">{t.hero.eyebrow}</div>
+        <h1>{t.hero.title}</h1>
+        <p class="tag">{t.hero.tag}</p>
+        <div class="ctas">
+          <a class="cta-a books-cta-primary" href="#waitlist">{t.hero.ctaPrimary}</a>
+          <a class="books-cta-secondary" href={t.nav.portfolioHref}>
+            <span>{t.hero.ctaSecondary}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="os-note">{t.hero.statusNote}</p>
+      </div>
+
+      <aside class="books-specimen" aria-label={t.specimen.fileLabel}>
+        <div class="books-spec-head">
+          <span class="books-spec-file">{t.specimen.fileLabel}</span>
+          <span class="books-spec-mode">{t.specimen.modeTag}</span>
+        </div>
+        <div class="books-spec-body">
+          {t.specimen.entries.map((entry) => (
+            <div class="books-entry">
+              <div class="books-entry-head">
+                <span class="books-date">{entry.date}</span>
+                <span class="books-flag">*</span>
+                <span class="books-payee">"{entry.payee}"</span>
+              </div>
+              {entry.lines.map(([acct, amt]) => (
+                <div class="books-posting">
+                  <span class="books-acct">{acct}</span>
+                  <span class:list={['books-amt', amt.startsWith('+') && 'pos']}>{amt}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <dl class="books-spec-foot">
+          {t.specimen.summary.map(([k, v]) => (
+            <div class="books-spec-row">
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    </div>
+
+    <div class="points">
+      {t.points.map((p) => (
+        <div class="pt">
+          <div class="n books-caption">{p.caption}</div>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <section class="books-family" aria-labelledby="family-heading">
+      <div class="books-family-intro">
+        <div class="n books-caption">{t.family.caption}</div>
+        <h3 id="family-heading">{t.family.title}</h3>
+        <p>{t.family.body}</p>
+      </div>
+      <div class="books-family-grid">
+        <a class="books-family-card" href={t.family.holdify.href}>
+          <div class="books-family-top">
+            <BrandLockup size={28} variant="holdify" />
+            <span class="books-family-link">{t.family.holdify.cta} →</span>
+          </div>
+          <div class="books-family-role">{t.family.holdify.role}</div>
+          <p>{t.family.holdify.desc}</p>
+        </a>
+        <div class="books-family-card books-family-card-current">
+          <div class="books-family-top">
+            <BrandLockup size={28} variant="books" />
+            <span class="books-family-pill">{t.family.books.tag}</span>
+          </div>
+          <div class="books-family-role">{t.family.books.role}</div>
+          <p>{t.family.books.desc}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="waitlist" id="waitlist">
+      <div>
+        <h2>{t.waitlist.heading}</h2>
+        <p class="sub">{t.waitlist.sub}</p>
+      </div>
+      <WaitlistForm lang={lang} t={t.waitlist} />
+    </div>
+  </div>
+
+  <footer>
+    <span>holdify.app/books</span>
+    <span>·</span>
+    <span class="etym">{t.footer.etymology}</span>
+    <span>·</span>
+    <a href={t.nav.portfolioHref}>{t.footer.portfolio}</a>
+    <span>·</span>
+    <a href={t.nav.docsHref}>{t.footer.docs}</a>
+    <span>·</span>
+    <a href="https://web.holdify.app/privacy">{t.footer.privacy}</a>
+    <span>·</span>
+    <a href="https://web.holdify.app/terms">{t.footer.terms}</a>
+    <span>·</span>
+    <a href="https://github.com/holdifyapp">{t.footer.github}</a>
+    <span>·</span>
+    <a href="mailto:support@holdify.app">support@holdify.app</a>
+    <span style="margin-left:auto">© {year}</span>
+  </footer>
+</Layout>

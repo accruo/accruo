@@ -22,6 +22,7 @@ const home = lang === 'zh' ? '/zh/' : '/';
         <BrandLockup size={32} />
       </a>
       <div class="topbar-right">
+        <a class="nav-link" href={lang === 'zh' ? '/zh/books/' : '/books/'}>Books</a>
         <a class="nav-link" href={t.nav.docsHref}>{t.nav.docs}</a>
         <a class="signin" href="https://web.holdify.app/login">{t.nav.signIn}</a>
         <a class="lang-switch" href={t.langSwitch.href}>{t.langSwitch.label}</a>
@@ -40,6 +41,8 @@ const home = lang === 'zh' ? '/zh/' : '/';
 
   <footer>
     <span>holdify.app</span>
+    <span>·</span>
+    <a href={lang === 'zh' ? '/zh/books/' : '/books/'}>Holdify Books</a>
     <span>·</span>
     <a href={t.nav.docsHref}>{t.footer.docs}</a>
     <span>·</span>

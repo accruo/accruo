@@ -69,8 +69,8 @@ const year = new Date().getFullYear();
             <div class="books-entry">
               <div class="books-entry-head">
                 <span class="books-date">{entry.date}</span>
-                <span class="books-flag">*</span>
-                <span class="books-payee">"{entry.payee}"</span>
+                <span class="books-payee">{entry.payee}</span>
+                <span class="books-entry-tag">{entry.tag}</span>
               </div>
               {entry.lines.map(([acct, amt]) => (
                 <div class="books-posting">

@@ -709,9 +709,17 @@ html.light .books-cta-primary {
   font-size: 11.5px;
 }
 
+.books-hero h1 {
+  white-space: pre-line;
+  text-wrap: balance;
+}
+
 .books-spec-file {
   color: var(--t1);
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .books-spec-mode {
@@ -722,6 +730,8 @@ html.light .books-cta-primary {
   border-radius: 999px;
   font-size: 10.5px;
   letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .books-spec-body {
@@ -743,7 +753,7 @@ html.light .books-cta-primary {
 
 .books-entry-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -753,13 +763,20 @@ html.light .books-cta-primary {
   font-weight: 600;
 }
 
-.books-flag {
-  color: var(--t3);
-}
-
 .books-payee {
   color: var(--t1);
   font-weight: 500;
+}
+
+.books-entry-tag {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--t3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
 }
 
 .books-posting {

@@ -1,12 +1,23 @@
 ---
-import type { Locale, strings } from '../i18n/strings';
+import type { Locale } from '../i18n/strings';
+
+interface WaitlistCopy {
+  readonly emailPlaceholder: string;
+  readonly messagePlaceholder: string;
+  readonly submit: string;
+  readonly submitting: string;
+  readonly success: string;
+  readonly error: string;
+  readonly invalidEmail: string;
+}
 
 interface Props {
   lang: Locale;
-  t: (typeof strings)[Locale]['waitlist'];
+  t: WaitlistCopy;
+  ctaClass?: string;
 }
 
-const { t } = Astro.props;
+const { t, ctaClass } = Astro.props;
 const API_BASE = import.meta.env.DEV ? 'http://localhost:8400' : 'https://web.holdify.app';
 ---
 
@@ -19,7 +30,7 @@ const API_BASE = import.meta.env.DEV ? 'http://localhost:8400' : 'https://web.ho
     <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
   </div>
   <div class="submit-row">
-    <button type="submit" class="cta-a">{t.submit}</button>
+    <button type="submit" class:list={['cta-a', ctaClass]}>{t.submit}</button>
     <span class="form-msg" id="waitlist-msg"></span>
   </div>
 </form>

@@ -1,15 +1,26 @@
 ---
 /**
- * [INPUT]: depends on Layout, BrandLockup, ThemeToggle, WaitlistForm, and localized booksStrings
- * [OUTPUT]: renders bilingual Holdify Books family preview page (/books/ and /zh/books/)
- * [POS]: Holdify Books companion product page in landing/src/components/
+ * [INPUT]: depends on astro:assets Image, Layout, BrandLockup, ThemeToggle, WaitlistForm, localized booksStrings, and bilingual dark/light product screenshots
+ * [OUTPUT]: renders full bilingual Holdify Books product landing page (/books/ and /zh/books/) matching holdify.app flagship craft
+ * [POS]: Holdify Books companion product landing page in landing/src/components/
  */
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import BrandLockup from './BrandLockup.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import { booksStrings } from '../i18n/books';
 import type { Locale } from '../i18n/strings';
+
+import overviewEnDark from '../assets/screenshots/books-overview.png';
+import overviewEnLight from '../assets/screenshots/books-overview-light.png';
+import accountsEnDark from '../assets/screenshots/books-accounts.png';
+import accountsEnLight from '../assets/screenshots/books-accounts-light.png';
+
+import overviewZhDark from '../assets/screenshots/books-overview-zh.png';
+import overviewZhLight from '../assets/screenshots/books-overview-zh-light.png';
+import accountsZhDark from '../assets/screenshots/books-accounts-zh.png';
+import accountsZhLight from '../assets/screenshots/books-accounts-zh-light.png';
 
 interface Props {
   lang: Locale;
@@ -18,6 +29,11 @@ interface Props {
 const { lang } = Astro.props;
 const t = booksStrings[lang];
 const year = new Date().getFullYear();
+
+const overviewDark = lang === 'zh' ? overviewZhDark : overviewEnDark;
+const overviewLight = lang === 'zh' ? overviewZhLight : overviewEnLight;
+const accountsDark = lang === 'zh' ? accountsZhDark : accountsEnDark;
+const accountsLight = lang === 'zh' ? accountsZhLight : accountsEnLight;
 ---
 
 <Layout
@@ -27,7 +43,7 @@ const year = new Date().getFullYear();
   enPath="/books/"
   zhPath="/zh/books/"
 >
-  <div class="wrap">
+  <div class="wrap books-page">
     <div class="topbar">
       <a class="brand" href={t.nav.booksHref}>
         <BrandLockup size={32} variant="books" />
@@ -38,7 +54,7 @@ const year = new Date().getFullYear();
           {t.nav.books}
         </a>
         <a class="nav-link" href={t.nav.docsHref}>{t.nav.docs}</a>
-        <a class="signin" href="https://web.holdify.app/login">{t.nav.signIn}</a>
+        <a class="signin books-signin" href="https://books.holdify.app">{t.nav.signIn}</a>
         <a class="lang-switch" href={t.langSwitch.href}>{t.langSwitch.label}</a>
         <ThemeToggle lang={lang} />
       </div>
@@ -51,45 +67,42 @@ const year = new Date().getFullYear();
         <p class="tag">{t.hero.tag}</p>
         <div class="ctas">
           <a class="cta-a books-cta-primary" href="#waitlist">{t.hero.ctaPrimary}</a>
-          <a class="books-cta-secondary" href={t.nav.portfolioHref}>
+          <a
+            class="books-cta-secondary"
+            href="https://books.holdify.app"
+            target="_blank"
+            rel="noreferrer"
+          >
             <span>{t.hero.ctaSecondary}</span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
         <p class="os-note">{t.hero.statusNote}</p>
       </div>
 
-      <aside class="books-specimen" aria-label={t.specimen.fileLabel}>
-        <div class="books-spec-head">
-          <span class="books-spec-file">{t.specimen.fileLabel}</span>
-          <span class="books-spec-mode">{t.specimen.modeTag}</span>
-        </div>
-        <div class="books-spec-body">
-          {t.specimen.entries.map((entry) => (
-            <div class="books-entry">
-              <div class="books-entry-head">
-                <span class="books-date">{entry.date}</span>
-                <span class="books-payee">{entry.payee}</span>
-                <span class="books-entry-tag">{entry.tag}</span>
-              </div>
-              {entry.lines.map(([acct, amt]) => (
-                <div class="books-posting">
-                  <span class="books-acct">{acct}</span>
-                  <span class:list={['books-amt', amt.startsWith('+') && 'pos']}>{amt}</span>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-        <dl class="books-spec-foot">
-          {t.specimen.summary.map(([k, v]) => (
-            <div class="books-spec-row">
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </aside>
+      <div class="panel books-panel">
+        <Image
+          class="shot-dark"
+          src={overviewDark}
+          alt={t.hero.overviewDarkAlt}
+          width={1152}
+          densities={[1, 2]}
+          format="webp"
+          quality={85}
+          loading="eager"
+          fetchpriority="high"
+        />
+        <Image
+          class="shot-light"
+          src={overviewLight}
+          alt={t.hero.overviewLightAlt}
+          width={1152}
+          densities={[1, 2]}
+          format="webp"
+          quality={85}
+          loading="eager"
+        />
+      </div>
     </div>
 
     <div class="points">
@@ -100,6 +113,87 @@ const year = new Date().getFullYear();
           <p>{p.body}</p>
         </div>
       ))}
+    </div>
+
+    <figure class="pt-shot-wrap">
+      <div class="pt-shot-scroll books-shot-scroll">
+        <Image
+          class="pt-shot shot-dark"
+          src={accountsDark}
+          alt={t.pointsShotDarkAlt}
+          width={1150}
+          densities={[1, 2]}
+          format="webp"
+          quality={85}
+          loading="lazy"
+        />
+        <Image
+          class="pt-shot shot-light"
+          src={accountsLight}
+          alt={t.pointsShotLightAlt}
+          width={1150}
+          densities={[1, 2]}
+          format="webp"
+          quality={85}
+          loading="lazy"
+        />
+      </div>
+      <figcaption>{t.pointsShotCaption}</figcaption>
+    </figure>
+
+    <section class="migration" aria-labelledby="books-workflows-heading">
+      <div>
+        <div class="n books-caption">{t.workflows.caption}</div>
+        <h3 id="books-workflows-heading">{t.workflows.title}</h3>
+        <p>{t.workflows.body}</p>
+        <a
+          class="mig-link books-link"
+          href={t.workflows.ctaHref}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span>{t.workflows.cta}</span>
+          <span class="mig-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="mig-ledger">
+        <div class="mig-group-head books-caption">{t.workflows.groupHead}</div>
+        <dl class="mig-list">
+          {t.workflows.items.map(([name, ext, detail]) => (
+            <div class="mig-row">
+              <dt>
+                <span class="mig-name">{name}</span>
+                <span class="mig-ext">{ext}</span>
+              </dt>
+              <dd>{detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="mig-foot">
+          <span class="mig-foot-k books-caption">{t.workflows.footLabel}</span>
+          <span class="mig-foot-v">{t.workflows.footBody}</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="hosted">
+      <div>
+        <div class="n books-caption">{t.hosted.caption}</div>
+        <h3>{t.hosted.title}</h3>
+        <p>{t.hosted.body}</p>
+      </div>
+      <aside class="hosted-entry books-hosted-entry">
+        <div class="he-word">{t.hosted.entryWord}</div>
+        <div class="he-meta">{t.hosted.entryMeta}</div>
+        <dl>
+          {t.hosted.entryLines.map(([k, v]) => (
+            <div class="he-row">
+              <dt class="books-caption">{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
     </div>
 
     <section class="books-family" aria-labelledby="family-heading">
@@ -133,14 +227,16 @@ const year = new Date().getFullYear();
         <h2>{t.waitlist.heading}</h2>
         <p class="sub">{t.waitlist.sub}</p>
       </div>
-      <WaitlistForm lang={lang} t={t.waitlist} />
+      <WaitlistForm lang={lang} t={t.waitlist} ctaClass="books-cta-primary" />
     </div>
   </div>
 
-  <footer>
+  <footer class="books-footer">
     <span>holdify.app/books</span>
     <span>·</span>
     <span class="etym">{t.footer.etymology}</span>
+    <span>·</span>
+    <a href="https://books.holdify.app">{t.footer.app}</a>
     <span>·</span>
     <a href={t.nav.portfolioHref}>{t.footer.portfolio}</a>
     <span>·</span>
@@ -150,7 +246,7 @@ const year = new Date().getFullYear();
     <span>·</span>
     <a href="https://web.holdify.app/terms">{t.footer.terms}</a>
     <span>·</span>
-    <a href="https://github.com/holdifyapp">{t.footer.github}</a>
+    <a href="https://github.com/holdifyapp/books">{t.footer.github}</a>
     <span>·</span>
     <a href="mailto:support@holdify.app">support@holdify.app</a>
     <span style="margin-left:auto">© {year}</span>
